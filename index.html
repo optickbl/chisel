@@ -3713,23 +3713,26 @@ function missionsDoneThisWeek(date){
   for (const s of allSessions()){ if (mondayOf(s.date) !== wk) continue; const i = G.info[s.id]; if (i && i.complete) out.add(s.m); }
   return out;
 }
+// missions you marked "couldn't do it" this week: they count as not done and stop waiting for you
+function skippedThisWeek(date){ const sk = P().skips; const l = sk && sk[mondayOf(date || todayStr())]; return new Set(Array.isArray(l) ? l : []); }
+function closedThisWeek(date){ const c = missionsDoneThisWeek(date); for (const m of skippedThisWeek(date)) c.add(m); return c; }
 function todaySessions(){ const t = todayStr(); return ['A', 'B', 'C'].map(m => getSession(t, m)).filter(s => s && G.info[s.id] && !G.info[s.id].empty); }
 function suggestMission(){
   const ts = todaySessions(); if (ts.length) return ts[0].m;
-  const sched = SCHEDULE[isoDow(todayStr())]; const done = missionsDoneThisWeek();
+  const sched = SCHEDULE[isoDow(todayStr())]; const done = closedThisWeek();
   if (sched && !done.has(sched)) return sched;
   for (const m of ['A', 'B', 'C']) if (!done.has(m)) return m;
   return sched || 'A';
 }
 function nextMission(){
-  const t = todayStr(); const dow = isoDow(t); const done = missionsDoneThisWeek();
+  const t = todayStr(); const dow = isoDow(t); const done = closedThisWeek(); const fin = missionsDoneThisWeek();
   const ts = todaySessions();
   if (ts.length){ const s = ts[ts.length - 1]; const i = G.info[s.id]; return { kind: i.complete ? 'done' : 'progress', m: s.m, s, i, next: upcoming(t, done) }; }
   const sched = SCHEDULE[dow];
   if (sched && !done.has(sched)) return { kind: 'today', m: sched };
   const pending = ['A', 'B', 'C'].filter(m => !done.has(m));
   const overdue = pending.find(m => MISSION_BY_ID[m].dow < dow) || null;
-  return { kind: pending.length ? 'rest' : 'weekdone', overdue, next: upcoming(t, done) };
+  return { kind: fin.size >= 3 ? 'weekdone' : 'rest', overdue, next: upcoming(t, done) };
 }
 function upcoming(t, done){
   for (let k = 1; k <= 8; k++){ const d = addDays(t, k); const m = SCHEDULE[isoDow(d)]; if (m && (mondayOf(d) !== mondayOf(t) || !done.has(m))) return { m, date: d }; }
@@ -4445,6 +4448,7 @@ function nextCardHTML(){
       <div class="chips mt10">${focusChips(mm)}</div>
       ${pr ? `<div class="prog mt14"><div class="bar"><i style="width:${Math.round(pr.done / Math.max(1, pr.planned) * 100)}%"></i></div><span><b>${pr.done}</b> of ${pr.planned} sets</span></div>` : ''}
       <a class="btn btn-gold btn-block mt14" href="#train" data-act="go-train" data-m="${mm.id}">${pr ? 'Continue mission' : 'Start mission'}</a>
+      ${pr ? '' : `<button class="btn btn-block mt10" data-act="skip-mission" data-m="${mm.id}">Can’t do it this week</button>`}
     </section>`;
   }
   if (n.kind === 'done'){
@@ -4468,11 +4472,16 @@ function nextCardHTML(){
     <p class="eyebrow">Rest day · ${dayName}</p>
     <h2 class="h2">Recover and grow</h2>
     <p class="meta">No training today. Rest days are when the muscle actually grows.</p>
-    ${n.overdue ? `<div class="notice gold mt14"><b>Mission ${n.overdue} is still open this week.</b> Today works to catch up. Keep the order A, B, C.</div><a class="btn btn-gold btn-block mt14" href="#train" data-act="go-train" data-m="${n.overdue}">Do Mission ${n.overdue} today</a>` : (n.next ? `<p class="meta">${upLine(n.next)}.</p>` : '')}
+    ${n.overdue ? `<div class="notice gold mt14"><b>Mission ${n.overdue} is still open this week.</b> Today works to catch up. Keep the order A, B, C.</div><a class="btn btn-gold btn-block mt14" href="#train" data-act="go-train" data-m="${n.overdue}">Do Mission ${n.overdue} today</a><button class="btn btn-block mt10" data-act="skip-mission" data-m="${n.overdue}">Couldn’t do it, mark as not done</button>` : (n.next ? `<p class="meta">${upLine(n.next)}.</p>` : '')}
+    ${skipLine()}
   </section>`;
 }
+function skipLine(){
+  const sk = [...skippedThisWeek()].sort(); if (!sk.length) return '';
+  return `<p class="meta mt10">Mission ${sk.join(' and ')} marked as not done this week. <button class="linkish" data-act="unskip-mission" data-m="${sk.join('')}">Undo</button></p>`;
+}
 function weekStripHTML(){
-  const t = todayStr(); const mon = mondayOf(t); const done = missionsDoneThisWeek(t);
+  const t = todayStr(); const mon = mondayOf(t); const done = missionsDoneThisWeek(t); const skipped = skippedThisWeek(t);
   const cells = [];
   for (let k = 0; k < 7; k++){
     const d = addDays(mon, k); const sched = SCHEDULE[k + 1];
@@ -4484,6 +4493,7 @@ function weekStripHTML(){
     else if (sched){
       mark = sched;
       if (done.has(sched)){ cls += ' moved'; label = `Mission ${sched} done on another day`; }
+      else if (skipped.has(sched)){ cls += ' missed'; label = `Mission ${sched} not done`; }
       else if (d < t){ cls += ' missed'; label = `Mission ${sched} missed`; }
       else label = `Mission ${sched} planned`;
     } else { cls += ' rest'; label = 'Rest day'; }
@@ -6168,6 +6178,18 @@ ${missions}
 /* ---------- events ---------- */
 const actions = {
   'go-train': a => { state.trainM = a.dataset.m; state.trainFor = todayStr(); state.expand = {}; haptic.tap(); },
+  'skip-mission': a => {
+    const m = a.dataset.m; if (!MISSION_BY_ID[m]) return; const p = P(); const wk = mondayOf(todayStr());
+    const sk = {}; for (const [k, v] of Object.entries(p.skips || {})) if (k >= addDays(wk, -56) && Array.isArray(v)) sk[k] = v;
+    sk[wk] = [...new Set([...(sk[wk] || []), m])]; p.skips = sk;
+    touch('profile'); haptic.tap(); refreshAll(); toast(`Mission ${m} marked as not done`);
+  },
+  'unskip-mission': a => {
+    const p = P(); const wk = mondayOf(todayStr()); const drop = a.dataset.m || '';
+    const sk = { ...(p.skips || {}) }; const left = (sk[wk] || []).filter(m => !drop.includes(m));
+    if (left.length) sk[wk] = left; else delete sk[wk]; p.skips = sk;
+    touch('profile'); haptic.tap(); refreshAll();
+  },
   'go-checkin': () => { state.progTab = 'body'; if (state.view === 'progress') renderProgress(); setTimeout(() => { const c = $('#checkin'); if (c) c.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); }, 180); },
   'wr-week': a => { const d = +a.dataset.d; const now = mondayOf(todayStr()); const base = state.wrMon || now; const nx = addDays(base, d * 7); if (nx > now) return; state.wrMon = nx; haptic.tap(); const c = $('#wrCard'); if (c){ const lbl = nx === now ? (isoDow(todayStr()) === 7 ? 'Your week' : 'This week so far') : nx === addDays(now, -7) ? 'Last week' : 'Week report'; c.outerHTML = recapHTML(nx, lbl, true); } },
   'go-log': () => { state.progTab = 'log'; if (state.view === 'progress') renderProgress(); },
