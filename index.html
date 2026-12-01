@@ -1488,7 +1488,7 @@ const V8_MISSIONS = [
 // Saturday keeps a lat pulldown (C6, in place of the machine lateral raise) so lats stay at 8 sets a week.
 // Monday adds a reverse pec-deck (A7, paired with the pec-deck), so rear delts get 4 sets a week; Monday's
 // pushdown and curls move from A7–A9 to A8–A10. Thursday doesn't change. Every exercise stays at 2 sets.
-const MISSIONS = V8_MISSIONS.map(m => m.id === 'A' ? { ...m, mins: 72,
+const V9_MISSIONS = V8_MISSIONS.map(m => m.id === 'A' ? { ...m, mins: 72,
   focus: [...m.focus.map(f => [...f]), ['Rear delts', 0]],
   slots: [
     ...m.slots.filter(sl => ['A1', 'A2', 'A3', 'A4', 'A5'].includes(sl.id)).map(sl => ({ ...sl, alts: [...sl.alts] })),
@@ -1510,9 +1510,28 @@ const MISSIONS = V8_MISSIONS.map(m => m.id === 'A' ? { ...m, mins: 72,
     { id: 'C8', ex: 'flight_lateral', alts: ['cable_lateral', 'machine_lateral'], sets: 2, lo: 10, hi: 15, rest: 180, pair: 'C9', tech: 'partials' },
     { id: 'C9', ex: 'decline_situp', alts: ['hanging_leg_raise'], sets: 2, lo: 10, hi: 15, rest: 180, pair: 'C8' }
   ] });
+// the plan from 1 Dec 2026 (plan 10): sessions were running far past an hour, so every day is 6 exercises, 2 sets each,
+// about 45 minutes, with the 3-minute rest kept. Monday's second lateral raise (the machine lateral raise) goes first, since
+// it was the one being skipped. Also off: Monday's pec-deck, reverse pec-deck and preacher curl; Thursday's machine row,
+// dip machine and reverse pec-deck; Saturday's calf raise, incline curl and decline sit-ups. Every day keeps one lateral raise,
+// incline pressing stays twice a week, and Saturday keeps three leg exercises. Kept exercises are renumbered (V10_PICK).
+const V10_PICK = {
+  A: { A1: 'A1', A2: 'A2', A3: 'A3', A5: 'A4', A8: 'A5', A9: 'A6' },
+  B: { B1: 'B1', B2: 'B2', B5: 'B3', B7: 'B4', B8: 'B5', B9: 'B6' },
+  C: { C1: 'C1', C2: 'C2', C3: 'C3', C4: 'C4', C6: 'C5', C8: 'C6' }
+};
+const V10_MOVE = Object.assign({}, ...Object.values(V10_PICK));
+const V10_DROP_FOCUS = { A: ['Rear delts'], B: ['Rear delts'], C: ['Biceps', 'Abs'] };
+const MISSIONS = V9_MISSIONS.map(m => { const pick = V10_PICK[m.id]; return { ...m, mins: 45,
+  focus: m.focus.filter(f => !V10_DROP_FOCUS[m.id].includes(f[0])).map(f => [...f]),
+  slots: m.slots.filter(sl => pick[sl.id]).map(sl => {
+    const n = { ...sl, id: pick[sl.id], alts: [...sl.alts] }; delete n.mission;
+    if (sl.pair && pick[sl.pair]) n.pair = pick[sl.pair]; else delete n.pair;
+    return n;
+  }) }; });
 // every plan Chisel has used. A session carries pv (its plan version); sessions without one are plan 1.
-const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: MISSIONS };
-const PLAN_V = 9;
+const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: V9_MISSIONS, 10: MISSIONS };
+const PLAN_V = 10;
 const PLAN_M = {}, PLAN_S = {};
 for (const [v, list] of Object.entries(PLANS)){ PLAN_M[v] = {}; PLAN_S[v] = {}; list.forEach(m => { PLAN_M[v][m.id] = m; m.slots.forEach(s => { s.mission = m.id; PLAN_S[v][s.id] = s; }); }); }
 const MISSION_BY_ID = PLAN_M[PLAN_V], SLOT_BY_ID = PLAN_S[PLAN_V];
@@ -1673,6 +1692,7 @@ function P(){
 // lateral raises (C5), so C1–C7 move to C2, C3, C4, C6, C7, C8 and C9.
 // Plan 9: Saturday is legs. C2–C5 are the leg press, leg extension, seated leg curl and calf raise, C6 the lat pulldown
 // and C7 the incline curl. Monday gains a reverse pec-deck (A7), so A7–A9 move to A8–A10.
+// Plan 10: 6 exercises a day; the kept ones are renumbered by V10_MOVE.
 function migratePlan(){
   const p = P(); const from = p.plan >= 2 ? p.plan : 1; if (from >= PLAN_V) return false;
   // a brand-new profile has nothing to move, and must not be marked as changed or it would overwrite the cloud copy
@@ -1714,7 +1734,7 @@ function migratePlan(){
     move('C', { C1: 'C2', C2: 'C3', C3: 'C4', C4: 'C6', C5: 'C7', C6: 'C8', C7: 'C9' });
     // a saved swap that now repeats another exercise of the same mission (a lateral raise swapped to the machine,
     // which now has its own slot) is dropped, so the mission keeps both variations
-    for (const m of MISSIONS) for (const sl of m.slots){
+    for (const m of V8_MISSIONS) for (const sl of m.slots){
       const v = sw[sl.id]; if (!v) continue;
       if (m.slots.some(o => o.id !== sl.id && (sw[o.id] || o.ex) === v)) delete sw[sl.id];
     }
@@ -1736,7 +1756,7 @@ function migratePlan(){
       if (k === 'C1' || k === 'C8' || k === 'C9') sw[k] = v;
       else if (k === 'C6') sw.C7 = v;
     }
-    for (const m of MISSIONS) for (const sl of m.slots){
+    for (const m of V9_MISSIONS) for (const sl of m.slots){
       const v = sw[sl.id]; if (!v) continue;
       if (v === sl.ex || m.slots.some(o => o.id !== sl.id && (sw[o.id] || o.ex) === v)) delete sw[sl.id];
     }
@@ -1746,6 +1766,22 @@ function migratePlan(){
       if (x.date !== t || planOf(x) !== 8 || x.m === 'B') continue;
       if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
       x.sets = {}; delete x.ord; x.pv = 9; touch(monthId(t));
+    }
+  }
+  if (from < 10){
+    // 6 exercises a day: kept slots move to their new numbers (V10_MOVE) with their swaps; swaps of slots that are gone are dropped.
+    const old = sw; sw = {};
+    for (const [k, v] of Object.entries(old)) if (V10_MOVE[k]) sw[V10_MOVE[k]] = v;
+    for (const m of MISSIONS) for (const sl of m.slots){
+      const v = sw[sl.id]; if (!v) continue;
+      if (v === sl.ex || m.slots.some(o => o.id !== sl.id && (sw[o.id] || o.ex) === v)) delete sw[sl.id];
+    }
+    // a session started today on plan 9 with nothing logged yet switches to plan 10
+    const t = todayStr(); const md = docs[monthId(t)];
+    for (const x of Object.values((md && md.sessions) || {})){
+      if (x.date !== t || planOf(x) !== 9) continue;
+      if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
+      x.sets = {}; delete x.ord; x.pv = 10; touch(monthId(t));
     }
   }
   p.swaps = sw; p.plan = PLAN_V;
@@ -5783,14 +5819,14 @@ function renderPlan(){
       ${SKILLS.map(x => `<div class="skill${G.level >= x.lv ? ' on' : ''}"><span class="sk-lv">${x.lv}</span><div><div class="sk-n">${esc(x.n)}${G.level >= x.lv ? '' : ` · unlocks at level ${x.lv}`}</div><div class="sk-d">${esc(x.d)}</div></div></div>`).join('')}
     </div></details>
     <details class="acc"><summary>Why this plan works for the look</summary><div class="acc-b prose"><ul>
-      <li><b>Side delts, 10 sets a week.</b> Shoulder width is the top of the V and the biggest upgrade in a T-shirt. Your scan showed front delts ahead of side delts, so lateral raises run every session, twice on Monday, at 10–15 strict reps (8 sets a week). Bench and incline already work your front delts hard, so there’s no shoulder press.</li>
+      <li><b>About 45 minutes.</b> 6 exercises a day, 2 sets each, 3 minutes between sets. A short session you finish with energy left beats a long one where you skip the end.</li>
+      <li><b>Side delts, every session.</b> Shoulder width is the top of the V and the biggest upgrade in a T-shirt. Your scan showed front delts ahead of side delts, so one lateral raise runs every day at 10–15 strict reps (6 sets a week). Bench and incline already work your front delts hard, so there’s no shoulder press.</li>
       <li><b>Upper chest, 2× a week.</b> Your lower chest line is already there; the top is flat. Incline pressing opens Monday and Saturday while you’re fresh, and you bench on Monday and Thursday.</li>
-      <li><b>Arms, 14 sets a week.</b> Biceps get 8 sets over all three days, triceps 6 on Monday and Thursday. Triceps make up about two-thirds of upper-arm size, so Thursday has the seated dip machine, the heaviest triceps work in the plan.</li>
-      <li><b>Lats, 3× a week, 8 sets.</b> Your 8 Nov video: the V comes from your delts alone, and under your arms you’re no wider than your hips. Lat width is the missing half of the V, and it makes your waist look smaller.</li>
-      <li><b>Rear delts, 2× a week.</b> The reverse pec-deck on Monday and Thursday keeps the work on the back of the shoulder; face pulls share it with your traps. Shoulders look round from the side when all three heads are built.</li>
-      <li><b>Abs, 2× a week.</b> Cable crunches and decline sit-ups at 10–15 reps build thicker abs that show more clearly as you lean out.</li>
-      <li><b>Two hard sets, many angles.</b> Each exercise gets 2 sets taken close to failure, and each muscle gets 2–5 different exercises a week, so it’s trained from several angles with every set fresh.</li>
-      <li><b>Legs, a full day.</b> Saturday is leg press, leg extension, seated leg curl and calf raises, 8 sets, plus a lat pulldown. Keeps you in proportion.</li>
+      <li><b>Arms, 8 sets a week.</b> A curl and a pushdown, back to back, on Monday and Thursday: 4 sets each for biceps and triceps.</li>
+      <li><b>Lats, 3× a week, 6 sets.</b> Your 8 Nov video: the V comes from your delts alone, and under your arms you’re no wider than your hips. Lat width is the missing half of the V, and it makes your waist look smaller.</li>
+      <li><b>Abs, Thursday.</b> Cable crunches at 10–15 reps build thicker abs that show more clearly as you lean out.</li>
+      <li><b>Two hard sets.</b> Each exercise gets 2 sets taken close to failure, so every set counts and none are done tired.</li>
+      <li><b>Legs, Saturday.</b> Leg press, leg extension and seated leg curl, 6 sets, plus an incline press and a lat pulldown. Keeps you in proportion.</li>
       <li><b>Three days, not six.</b> You noticed it yourself: you grow more with more rest. Training creates the signal, recovery builds the muscle.</li>
     </ul></div></details>
     <details class="acc"><summary>Your goal photo vs. the timeline</summary><div class="acc-b"><div class="prose">
