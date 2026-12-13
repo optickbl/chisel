@@ -1577,7 +1577,7 @@ const V10_MISSIONS = V9_MISSIONS.map(m => { const pick = V10_PICK[m.id]; return 
 // and a third lat day. Legs stay on Saturday: Smith squat, cable leg curl, cable leg extension. Monday pushes and Tuesday
 // pulls, so nothing is trained hard two days running. Curls and pushdowns run on the cables, paired across the two columns;
 // the dumbbells' 5 kg steps are too big for curls, so they stay as swaps.
-const MISSIONS = [
+const V11_MISSIONS = [
   { id: 'A', dow: 1, day: 'Monday', code: 'Push', short: 'Chest', name: 'Chest & Shoulders', mins: 45,
     focus: [['Upper chest', 1], ['Chest', 1], ['Side delts', 1], ['Triceps', 0], ['Biceps', 0]],
     slots: [
@@ -1619,9 +1619,23 @@ const MISSIONS = [
       { id: 'D6', ex: 'h_face_pull', alts: [], sets: 2, lo: 10, hi: 15, rest: 180, pair: 'D5' }
     ] }
 ];
+// the plan from 14 Dec 2026, an hour later (plan 12): two presses on Monday was too much, so Monday keeps one, the flat
+// Smith bench, and the incline Smith press comes off (it stays as the bench's swap and Thursday's fly swap). Monday is
+// 5 exercises, about 40 minutes; the rest move up a number (V12_MOVE). You bench Monday and Thursday; the upper chest
+// gets Thursday's low-to-high fly. Tuesday, Thursday and Saturday don't change.
+const V12_MOVE = { A2: 'A1', A3: 'A2', A4: 'A3', A5: 'A4', A6: 'A5' };
+const MISSIONS = V11_MISSIONS.map(m => m.id !== 'A' ? m : { ...m, mins: 40,
+  focus: [['Chest', 1], ['Side delts', 1], ['Triceps', 0], ['Biceps', 0]],
+  slots: [
+    { id: 'A1', ex: 'h_smith_bench', alts: ['h_incline_smith'], sets: 2, lo: 6, hi: 8, rest: 180 },
+    { id: 'A2', ex: 'h_lateral', alts: [], sets: 2, lo: 10, hi: 15, rest: 180, tech: 'drop' },
+    { id: 'A3', ex: 'h_fly', alts: ['h_fly_up'], sets: 2, lo: 6, hi: 8, rest: 180 },
+    { id: 'A4', ex: 'h_rope_pushdown', alts: ['h_bar_pushdown', 'h_smith_cgbp'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'A5', tech: 'drop' },
+    { id: 'A5', ex: 'h_cable_curl', alts: ['h_rope_hammer', 'hammer_curl'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'A4', tech: 'myo' }
+  ] });
 // every plan Chisel has used. A session carries pv (its plan version); sessions without one are plan 1.
-const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: V9_MISSIONS, 10: V10_MISSIONS, 11: MISSIONS };
-const PLAN_V = 11, HOME_PLAN = 11;
+const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: V9_MISSIONS, 10: V10_MISSIONS, 11: V11_MISSIONS, 12: MISSIONS };
+const PLAN_V = 12, HOME_PLAN = 11;
 const PLAN_M = {}, PLAN_S = {};
 for (const [v, list] of Object.entries(PLANS)){ PLAN_M[v] = {}; PLAN_S[v] = {}; list.forEach(m => { PLAN_M[v][m.id] = m; m.slots.forEach(s => { s.mission = m.id; PLAN_S[v][s.id] = s; }); }); }
 const MISSION_BY_ID = PLAN_M[PLAN_V], SLOT_BY_ID = PLAN_S[PLAN_V];
@@ -1756,7 +1770,7 @@ const TIPS = [
   'Sharp or joint pain means stop. Muscle burn is fine.',
   'Missed a day? Do the next mission on your next free day and keep the order.',
   'Triceps are about two-thirds of your upper arm. Big arms need both sides.',
-  'Upper chest fills out a T-shirt. That’s why the incline Smith press opens Monday and Thursday has a low-to-high fly.',
+  'Upper chest fills out a T-shirt. That’s what Thursday’s low-to-high fly is for.',
   'Lateral raises live at 10–15 reps. Light and strict beats heavy and swung: the side delt does the work only when nothing else helps.',
   'Check in at the same time each week, ideally first thing in the morning.',
   'Progress photos every 4 weeks: same light, phone at chest height about 2 m away, front, side and back. The mirror lies day to day.',
@@ -1767,7 +1781,7 @@ const TIPS = [
   'When form breaks, the set is over. That rep wouldn’t count anyway.',
   'Exercises marked “Pair with” alternate sets on your two cable columns. Set both up first, then just switch sides.',
   'Only 2 sets each, so make them count: the last set ends when you can’t do another clean rep.',
-  'No shoulder press on purpose: the Smith bench and incline already work your front delts. Lateral raises build the width.',
+  'No shoulder press on purpose: benching twice a week already works your front delts. Lateral raises build the width.',
   'Training alone: set the Smith safety stops just under your lowest point on presses and squats. They’re your spotter.',
   'Cables: log the plates on the carriage, not what it feels like. The carriage itself isn’t counted.',
   'Small steps beat big ones: with 2.5 and 1.25 kg plates the Smith bar can go up 2.5 kg at a time. Tick them in Settings when you have them.'
@@ -1801,6 +1815,7 @@ function P(){
 // and C7 the incline curl. Monday gains a reverse pec-deck (A7), so A7–A9 move to A8–A10.
 // Plan 10: 6 exercises a day; the kept ones are renumbered by V10_MOVE.
 // Plan 11: the home gym, 4 days a week. Every saved swap pointed at a gym machine, so they all go.
+// Plan 12: Monday keeps one press (the flat Smith bench); A2–A6 move to A1–A5 with their swaps (V12_MOVE).
 function migratePlan(){
   const p = P(); const from = p.plan >= 2 ? p.plan : 1; if (from >= PLAN_V) return false;
   // a brand-new profile has nothing to move, and must not be marked as changed or it would overwrite the cloud copy
@@ -1900,6 +1915,17 @@ function migratePlan(){
       if (x.date !== t || planOf(x) !== 10) continue;
       if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
       x.sets = {}; delete x.ord; x.pv = 11; touch(monthId(t));
+    }
+  }
+  if (from < 12){
+    const old = sw; sw = {};
+    for (const [k, v] of Object.entries(old)){ if (k.charAt(0) !== 'A') sw[k] = v; else if (V12_MOVE[k]) sw[V12_MOVE[k]] = v; }
+    for (const m of MISSIONS) for (const sl of m.slots){ const v = sw[sl.id]; if (v && (v === sl.ex || !sl.alts.includes(v))) delete sw[sl.id]; }
+    const t = todayStr(); const md = docs[monthId(t)];
+    for (const x of Object.values((md && md.sessions) || {})){
+      if (x.date !== t || planOf(x) !== 11) continue;
+      if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
+      x.sets = {}; delete x.ord; x.pv = 12; touch(monthId(t));
     }
   }
   p.swaps = sw; p.plan = PLAN_V;
@@ -6067,10 +6093,10 @@ function renderPlan(){
       ${SKILLS.map(x => `<div class="skill${G.level >= x.lv ? ' on' : ''}"><span class="sk-lv">${x.lv}</span><div><div class="sk-n">${esc(x.n)}${G.level >= x.lv ? '' : ` · unlocks at level ${x.lv}`}</div><div class="sk-d">${esc(x.d)}</div></div></div>`).join('')}
     </div></details>
     <details class="acc"><summary>Why this plan works for the look</summary><div class="acc-b prose"><ul>
-      <li><b>Four days at home, about 45 minutes each.</b> 6 exercises a day, 2 sets each, 3 minutes between sets. The 4th day puts back what the shorter sessions cut, without making any session longer.</li>
+      <li><b>Four days at home, 45 minutes or less.</b> 6 exercises a day (5 on Monday), 2 sets each, 3 minutes between sets. The 4th day puts back what the shorter sessions cut, without making any session longer.</li>
       <li><b>Side delts, every session.</b> Shoulder width is the top of the V and the biggest upgrade in a T-shirt. Your scan showed front delts ahead of side delts, so a cable lateral raise runs every day at 10–15 strict reps (8 sets a week). The Smith presses already work your front delts hard, so there’s no shoulder press.</li>
       <li><b>Rear delts are back.</b> Face pulls on Tuesday and Saturday, 4 sets a week, round the shoulder out from the side and behind.</li>
-      <li><b>Chest, 10 sets.</b> Your lower chest line is already there; the top is flat. The incline Smith press opens Monday while you’re fresh, a low-to-high fly hits the upper chest on Thursday, and you bench on Monday and Thursday.</li>
+      <li><b>Chest, 8 sets, one press a day.</b> You bench on Monday and Thursday, with a cable fly after it. Your lower chest line is already there and the top is flat, so Thursday’s fly goes low to high for the upper chest.</li>
       <li><b>Arms, 10 sets.</b> Curls on Monday, Tuesday and Thursday, pushdowns on Monday and Thursday. Each curl and pushdown pair runs on the two cable columns, so you just switch sides. Your dumbbells jump 5 kg at a time, a big step for a curl, so they’re swaps.</li>
       <li><b>Lats, 3× a week, 8 sets.</b> Your 8 Nov video: the V comes from your delts alone, and under your arms you’re no wider than your hips. Lat width is the missing half of the V, and it makes your waist look smaller.</li>
       <li><b>Abs, Tuesday.</b> Cable crunches at 10–15 reps build thicker abs that show more clearly as you lean out.</li>
