@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Chisel</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Three days a week. Your training log, program, strength forecast and 3D form guide.">
+<meta name="description" content="Four days a week, at home. Your training log, program, strength forecast and 3D form guide.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -309,7 +309,7 @@ details > summary::-webkit-details-marker{display:none}
 .m-head{font-size:17px;font-weight:700;margin:22px 0 12px}
 
 /* train */
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;background:var(--card-2);border-radius:14px;position:relative}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;background:var(--card-2);border-radius:14px;position:relative}
 .seg button{border:0;background:transparent;border-radius:11px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--fg-2);transition:background-color .25s var(--ease),color .2s}
 .seg b{font-family:var(--f-display);font-weight:900;font-size:24px;line-height:1.05;display:inline-flex;align-items:center;gap:5px}
 .seg small{font-size:12.5px;color:var(--muted);font-weight:550}
@@ -1184,39 +1184,41 @@ const MUSCLES = {
   legs:    { n: 'Legs' }
 };
 // k: bb barbell, mc machine, cb cable, db dumbbell (biceps only), bw bodyweight
+// From 14 Dec 2026 he trains at home. Ids starting h_ are home lifts: the Smith machine (plates only) and the cable columns
+// (plates on the carriage), so their numbers don't mix with the gym's. The gym versions carry "(gym)" in their names.
 const EX = {
   bench:           { n: 'Barbell bench press', m: 'chest', k: 'bb', inc: 2.5, cue: 'Pin your shoulder blades back and down. Lower the bar to your lower chest, press up and slightly back.', q: 'barbell bench press form' },
-  smith_bench:     { n: 'Smith machine bench press', m: 'chest', k: 'mc', inc: 2.5, cue: 'Set the bench so the bar touches your lower chest. Same setup as the barbell bench.', q: 'smith machine bench press form' },
+  smith_bench:     { n: 'Smith machine bench press (gym)', m: 'chest', k: 'mc', inc: 2.5, cue: 'Set the bench so the bar touches your lower chest. Same setup as the barbell bench.', q: 'smith machine bench press form' },
   chest_press:     { n: 'Machine chest press', m: 'chest', k: 'mc', inc: 2.5, cue: 'Handles at mid-chest height. Press without letting your shoulders roll forward.', q: 'machine chest press form' },
   incline_machine: { n: 'Incline machine press', m: 'chest', k: 'mc', inc: 2.5, cue: 'Seat set so the handles start at upper-chest height. Drive up and keep your chest tall.', q: 'incline machine chest press form' },
   incline_bb:      { n: 'Incline barbell bench press', m: 'chest', k: 'bb', inc: 2.5, cue: 'Bench at about 30°. Touch just below the collarbone, elbows slightly tucked.', q: 'incline barbell bench press form' },
-  incline_smith:   { n: 'Incline Smith machine press', m: 'chest', k: 'mc', inc: 2.5, cue: 'Bench at about 30° under the bar. Touch just below the collarbone.', q: 'incline smith machine press form' },
-  lat_pulldown:    { n: 'Lat pulldown, wide grip', m: 'back', k: 'mc', inc: 2.5, cue: 'Drive your elbows down to your sides, bar to upper chest. Let it rise to a full stretch.', q: 'wide grip lat pulldown form' },
+  incline_smith:   { n: 'Incline Smith machine press (gym)', m: 'chest', k: 'mc', inc: 2.5, cue: 'Bench at about 30° under the bar. Touch just below the collarbone.', q: 'incline smith machine press form' },
+  lat_pulldown:    { n: 'Lat pulldown, wide grip (gym)', m: 'back', k: 'mc', inc: 2.5, cue: 'Drive your elbows down to your sides, bar to upper chest. Let it rise to a full stretch.', q: 'wide grip lat pulldown form' },
   pullup:          { n: 'Pull-ups', m: 'back', k: 'bw', inc: 0, cue: 'Dead hang to chin over the bar. Add weight only once 10 clean reps are easy.', q: 'pull up form' },
-  close_pulldown:  { n: 'Close-grip lat pulldown', m: 'back', k: 'mc', inc: 2.5, cue: 'Neutral handle. Pull to your upper chest with elbows tight to your sides.', q: 'close grip lat pulldown form' },
+  close_pulldown:  { n: 'Close-grip lat pulldown (gym)', m: 'back', k: 'mc', inc: 2.5, cue: 'Neutral handle. Pull to your upper chest with elbows tight to your sides.', q: 'close grip lat pulldown form' },
   machine_row:     { n: 'Chest-supported machine row', m: 'back', k: 'mc', inc: 2.5, cue: 'Chest on the pad. Pull your elbows back and squeeze your shoulder blades together.', q: 'chest supported machine row form' },
   bb_row:          { n: 'Barbell row', m: 'back', k: 'bb', inc: 2.5, cue: 'Hinge to about 45° with a flat back. Row the bar to your lower ribs.', q: 'barbell bent over row form' },
-  cable_row:       { n: 'Seated cable row', m: 'back', k: 'mc', inc: 2.5, cue: 'Sit tall, pull to your stomach, pause, then let your shoulders stretch forward.', q: 'seated cable row form' },
+  cable_row:       { n: 'Seated cable row (gym)', m: 'back', k: 'mc', inc: 2.5, cue: 'Sit tall, pull to your stomach, pause, then let your shoulders stretch forward.', q: 'seated cable row form' },
   shoulder_press:  { n: 'Machine shoulder press', m: 'delts', k: 'mc', inc: 2.5, cue: 'Handles start at ear height. Press up without arching your lower back.', q: 'machine shoulder press form' },
   smith_ohp:       { n: 'Smith machine seated shoulder press', m: 'delts', k: 'mc', inc: 2.5, cue: 'Bench upright. Lower the bar to chin level and press.', q: 'smith machine seated shoulder press form' },
-  cable_lateral:   { n: 'Cable lateral raise', m: 'delts', k: 'cb', inc: 1.25, cue: 'Lead with your elbow out to the side, stop at shoulder height, lower slowly. This is the width muscle.', q: 'cable lateral raise form' },
+  cable_lateral:   { n: 'Cable lateral raise (gym)', m: 'delts', k: 'cb', inc: 1.25, cue: 'Lead with your elbow out to the side, stop at shoulder height, lower slowly. This is the width muscle.', q: 'cable lateral raise form' },
   machine_lateral: { n: 'Machine lateral raise', m: 'delts', k: 'mc', inc: 2.5, cue: 'Pads on the outside of your elbows. Raise to shoulder height, lower slowly.', q: 'machine lateral raise form' },
   flight_lateral:  { n: 'Multi Flight lateral raise', m: 'delts', k: 'mc', inc: 2.5, cue: 'Set the arms so their pivots sit level with your shoulders. Stand tall facing the machine, handles at your sides. Lead with your elbows out to the side, stop at shoulder height, lower slowly. The 2.5 kg plate on top of the stack is your small step.', q: 'technogym multi flight lateral raise' },
   pec_deck:        { n: 'Pec-deck fly', m: 'chest', k: 'mc', inc: 2.5, cue: 'Slight bend in the elbows. Hug the handles together, slow on the way back.', q: 'pec deck fly form' },
-  cable_fly:       { n: 'Cable fly', m: 'chest', k: 'cb', inc: 1.25, cue: 'Step forward, soft elbows, bring your hands together in front of your chest.', q: 'cable chest fly form' },
-  rope_pushdown:   { n: 'Triceps rope pushdown', m: 'triceps', k: 'cb', inc: 2.5, cue: 'Elbows pinned to your sides. Push down and split the rope at the bottom.', q: 'tricep rope pushdown form' },
-  bar_pushdown:    { n: 'Straight-bar pushdown', m: 'triceps', k: 'cb', inc: 2.5, cue: 'Elbows pinned to your sides, push the bar down to your thighs.', q: 'straight bar tricep pushdown form' },
+  cable_fly:       { n: 'Cable fly (gym)', m: 'chest', k: 'cb', inc: 1.25, cue: 'Step forward, soft elbows, bring your hands together in front of your chest.', q: 'cable chest fly form' },
+  rope_pushdown:   { n: 'Triceps rope pushdown (gym)', m: 'triceps', k: 'cb', inc: 2.5, cue: 'Elbows pinned to your sides. Push down and split the rope at the bottom.', q: 'tricep rope pushdown form' },
+  bar_pushdown:    { n: 'Straight-bar pushdown (gym)', m: 'triceps', k: 'cb', inc: 2.5, cue: 'Elbows pinned to your sides, push the bar down to your thighs.', q: 'straight bar tricep pushdown form' },
   dips:            { n: 'Dips', m: 'triceps', k: 'bw', inc: 2.5, cue: 'Stay fairly upright with a slight forward lean, elbows going back, not out. Lower until your upper arms are level with the bars, then press to straight arms. Under 6 reps? Do what you can and add one each week. 8 on both sets? Add weight with a dip belt.', q: 'parallel bar dips triceps form' },
   machine_dip:     { n: 'Seated dip machine', m: 'triceps', k: 'mc', inc: 2.5, cue: 'Sit tall, chest up, handles at your sides. Push down until your arms are straight, then let the handles rise slowly until your elbows are past 90°. Elbows go back, not out.', q: 'technogym pure strength seated dip machine' },
-  smith_cgbp:      { n: 'Close-grip Smith bench press', m: 'triceps', k: 'mc', inc: 2.5, cue: 'Hands about shoulder-width, elbows tucked at 45°. Lower the bar to your lower chest, press to straight arms.', q: 'close grip smith machine bench press form' },
+  smith_cgbp:      { n: 'Close-grip Smith bench press (gym)', m: 'triceps', k: 'mc', inc: 2.5, cue: 'Hands about shoulder-width, elbows tucked at 45°. Lower the bar to your lower chest, press to straight arms.', q: 'close grip smith machine bench press form' },
   hammer_curl:     { n: 'Dumbbell hammer curl', m: 'biceps', k: 'db', inc: 2, cue: 'Thumbs up, elbows still. Builds the arm and forearm thickness you see from the front.', q: 'dumbbell hammer curl form' },
-  rope_hammer:     { n: 'Cable rope hammer curl', m: 'biceps', k: 'cb', inc: 2.5, cue: 'Thumbs up on the rope, elbows still at your sides.', q: 'cable rope hammer curl form' },
-  face_pull:       { n: 'Face pull', m: 'delts', k: 'cb', inc: 2.5, cue: 'Rope at face height. Pull to your eyes with elbows high and wide. Builds rear delts.', q: 'cable face pull form' },
+  rope_hammer:     { n: 'Cable rope hammer curl (gym)', m: 'biceps', k: 'cb', inc: 2.5, cue: 'Thumbs up on the rope, elbows still at your sides.', q: 'cable rope hammer curl form' },
+  face_pull:       { n: 'Face pull (gym)', m: 'delts', k: 'cb', inc: 2.5, cue: 'Rope at face height. Pull to your eyes with elbows high and wide. Builds rear delts.', q: 'cable face pull form' },
   reverse_pec:     { n: 'Reverse pec-deck', m: 'delts', k: 'mc', inc: 2.5, cue: 'Chest on the pad, handles at shoulder height, a slight bend in the elbows. Sweep your arms out wide without pinching your shoulder blades together, so the back of your shoulders does the work.', q: 'reverse pec deck rear delt form' },
   ez_curl:         { n: 'EZ-bar curl', m: 'biceps', k: 'bb', inc: 2.5, cue: 'Elbows at your sides, no swinging. Squeeze at the top, lower over 2 seconds.', q: 'ez bar curl form' },
   bb_curl:         { n: 'Barbell curl', m: 'biceps', k: 'bb', inc: 2.5, cue: 'Elbows at your sides, no swinging. Lower over 2 seconds.', q: 'barbell curl form' },
-  cable_curl:      { n: 'Cable curl', m: 'biceps', k: 'cb', inc: 2.5, cue: 'Step back slightly, elbows still, curl to your shoulders.', q: 'cable bicep curl form' },
-  cable_crunch:    { n: 'Kneeling cable crunch', m: 'core', k: 'cb', inc: 2.5, cue: 'Rope beside your head. Curl your ribs toward your hips while your hips stay still.', q: 'kneeling cable crunch form' },
+  cable_curl:      { n: 'Cable curl (gym)', m: 'biceps', k: 'cb', inc: 2.5, cue: 'Step back slightly, elbows still, curl to your shoulders.', q: 'cable bicep curl form' },
+  cable_crunch:    { n: 'Kneeling cable crunch (gym)', m: 'core', k: 'cb', inc: 2.5, cue: 'Rope beside your head. Curl your ribs toward your hips while your hips stay still.', q: 'kneeling cable crunch form' },
   machine_crunch:  { n: 'Machine crunch', m: 'core', k: 'mc', inc: 2.5, cue: 'Curl your chest toward your hips, pause, return slowly.', q: 'ab crunch machine form' },
   squat:           { n: 'Barbell back squat', m: 'legs', k: 'bb', inc: 5, cue: 'Bar on your upper back, brace hard, sit down between your heels to at least parallel.', q: 'barbell back squat form beginner' },
   hack_squat:      { n: 'Hack squat machine', m: 'legs', k: 'mc', inc: 5, cue: 'Feet mid-platform. Go deep with control, drive through your whole foot.', q: 'hack squat machine form' },
@@ -1236,8 +1238,46 @@ const EX = {
   skullcrusher:    { n: 'EZ-bar skull crusher', m: 'triceps', k: 'bb', inc: 2.5, cue: 'Lower the bar behind your head with elbows pointing up.', q: 'ez bar skull crusher form' },
   hanging_leg_raise: { n: 'Hanging leg raise', m: 'core', k: 'bw', inc: 0, cue: 'Hang still, curl your hips up as your legs rise. No swinging. Bent knees is fine to start.', q: 'hanging leg raise form' },
   captains_chair:  { n: "Captain's chair knee raise", m: 'core', k: 'bw', inc: 0, cue: 'Back against the pad, knees to chest, lower slowly.', q: 'captains chair knee raise form' },
-  decline_situp:   { n: 'Decline sit-up', m: 'core', k: 'bw', inc: 0, cue: 'Feet hooked, arms crossed on your chest. Lower until your back touches the bench, then curl up. Hold a plate on your chest when 15 gets easy.', q: 'decline sit up form' }
+  decline_situp:   { n: 'Decline sit-up', m: 'core', k: 'bw', inc: 0, cue: 'Feet hooked, arms crossed on your chest. Lower until your back touches the bench, then curl up. Hold a plate on your chest when 15 gets easy.', q: 'decline sit up form' },
+  // the home gym (from 14 Dec 2026): a Viking Smith machine with two plate-loaded cable columns; lat bar, V-handle, short bar,
+  // rope, single handles and an ankle strap; a multi-grip pull-up bar; an adjustable bench; dumbbells 5–25 kg; plates of 5, 10 and 20 kg.
+  // inc on these follows the plates he owns (applyKit).
+  h_incline_smith: { n: 'Incline Smith machine press', m: 'chest', k: 'mc', inc: 10, cue: 'Bench at about 30° under the bar, safety stops just above your chest. Touch just below the collarbone, then press.', q: 'incline smith machine press form' },
+  h_smith_bench:   { n: 'Smith machine bench press', m: 'chest', k: 'mc', inc: 10, cue: 'Set the bench so the bar touches your lower chest, safety stops just above it. Shoulder blades pinned back and down, then press.', q: 'smith machine bench press form' },
+  h_smith_cgbp:    { n: 'Close-grip Smith bench press', m: 'triceps', k: 'mc', inc: 10, cue: 'Hands about shoulder-width, elbows tucked at 45°. Lower the bar to your lower chest, press to straight arms.', q: 'close grip smith machine bench press form' },
+  smith_squat:     { n: 'Smith machine squat', m: 'legs', k: 'mc', inc: 10, cue: 'Bar across your upper back, feet a half step in front of it, about shoulder-width. Set the safety stops just under your lowest point. Sit down until your thighs are level with the floor, then drive up through your whole foot.', q: 'smith machine squat form' },
+  h_leg_curl:      { n: 'Standing cable leg curl', m: 'legs', k: 'cb', inc: 5, cue: 'Ankle strap on, low pulley. Face the machine and hold the frame. Keep your knee pointing at the floor, curl your heel up toward your glute, squeeze, lower slowly. Both legs make one set.', q: 'standing cable leg curl ankle strap' },
+  h_leg_ext:       { n: 'Cable leg extension', m: 'legs', k: 'cb', inc: 5, cue: 'Put the bench in front of the low pulley and sit at its end, facing away, ankle strap on, hands on the bench. Kick up until your knee is straight, squeeze for a second, lower slowly. Both legs make one set.', q: 'seated cable leg extension ankle strap' },
+  h_lateral:       { n: 'Cable lateral raise', m: 'delts', k: 'cb', inc: 5, cue: 'Single handle on the low pulley, the cable running in front of you. Lead with your elbow out to the side, stop at shoulder height, lower slowly. This is the width muscle. Both arms make one set.', q: 'cable lateral raise form' },
+  h_fly:           { n: 'Cable fly', m: 'chest', k: 'cb', inc: 5, cue: 'Both pulleys at shoulder height, a single handle on each. Step forward, soft elbows, hug your hands together in front of your chest, slow on the way back. Log the plates on one side.', q: 'cable chest fly form' },
+  h_fly_up:        { n: 'Low-to-high cable fly', m: 'chest', k: 'cb', inc: 5, cue: 'Both pulleys at the bottom, a single handle on each. Step forward, palms up, and sweep your hands up and in until they meet at upper-chest height. Log the plates on one side.', q: 'low to high cable fly upper chest' },
+  h_rope_pushdown: { n: 'Triceps rope pushdown', m: 'triceps', k: 'cb', inc: 5, cue: 'Rope on the high pulley. Elbows pinned to your sides. Push down and split the rope at the bottom.', q: 'tricep rope pushdown form' },
+  h_bar_pushdown:  { n: 'Straight-bar pushdown', m: 'triceps', k: 'cb', inc: 5, cue: 'Short bar on the high pulley. Elbows pinned to your sides, push the bar down to your thighs.', q: 'straight bar tricep pushdown form' },
+  h_pulldown:      { n: 'Lat pulldown, wide grip', m: 'back', k: 'cb', inc: 5, cue: 'Lat bar on the top pulley; sit on the bench under it, or kneel. Drive your elbows down to your sides, bar to your upper chest, then let it rise to a full stretch.', q: 'wide grip lat pulldown form' },
+  h_close_pulldown:{ n: 'Close-grip lat pulldown', m: 'back', k: 'cb', inc: 5, cue: 'V-handle on the top pulley; sit on the bench under it, or kneel. Pull to your upper chest with your elbows tight to your sides. Feel it in your biceps? Hold looser and think elbows, not hands.', q: 'close grip lat pulldown form' },
+  h_row:           { n: 'Seated cable row', m: 'back', k: 'cb', inc: 5, cue: 'V-handle on the low pulley. Sit on the bench with your feet braced, chest tall. Pull to your stomach, pause, then let your shoulders stretch forward.', q: 'seated cable row form' },
+  h_face_pull:     { n: 'Face pull', m: 'delts', k: 'cb', inc: 5, cue: 'Rope on the high pulley at face height. Pull to your eyes with your elbows high and wide. Builds rear delts.', q: 'cable face pull form' },
+  h_cable_curl:    { n: 'Cable curl', m: 'biceps', k: 'cb', inc: 5, cue: 'Short bar on the low pulley. Step back slightly, elbows still, curl to your shoulders, lower over 2 seconds.', q: 'cable bicep curl straight bar' },
+  h_rope_hammer:   { n: 'Cable rope hammer curl', m: 'biceps', k: 'cb', inc: 5, cue: 'Rope on the low pulley, thumbs up, elbows still at your sides. Builds the arm and forearm thickness you see from the front.', q: 'cable rope hammer curl form' },
+  h_bayes_curl:    { n: 'Bayesian cable curl', m: 'biceps', k: 'cb', inc: 5, cue: 'Single handle on the low pulley. Face away and step forward until your arm is pulled behind you. Keep the elbow back, curl to your shoulder, then lower into the full stretch. Both arms make one set.', q: 'bayesian cable curl form' },
+  h_crunch:        { n: 'Kneeling cable crunch', m: 'core', k: 'cb', inc: 5, cue: 'Rope on the high pulley, kneeling, rope beside your head. Curl your ribs toward your hips while your hips stay still.', q: 'kneeling cable crunch form' }
 };
+// The home kit sets the weight steps: the Smith bar takes a plate on each side, a cable carriage takes one plate, and
+// dumbbells come in 5 kg steps. Ticking 2.5 or 1.25 kg plates in Settings makes the plate steps smaller.
+const KIT_SMITH = new Set(['h_incline_smith', 'h_smith_bench', 'h_smith_cgbp', 'smith_squat']);
+const KIT_CABLE = new Set(Object.keys(EX).filter(k => k.startsWith('h_') && !KIT_SMITH.has(k)));
+// for a first home session: the gym lift it replaces, for a reference number
+const HOME_TWIN = { h_incline_smith: ['incline_smith', 'incline_bb'], h_smith_bench: ['smith_bench', 'bench'], h_smith_cgbp: ['smith_cgbp'] };
+const KIT_DB = new Set(['hammer_curl', 'incline_db_curl']);
+const HOME_DBS = [5, 10, 15, 20, 25], HOME_PLATES = [20, 10, 5], SMALL_PLATES = [2.5, 1.25];
+const onKit = id => KIT_SMITH.has(id) || KIT_CABLE.has(id) || KIT_DB.has(id);
+function kitSmall(){ const k = P().kit; return SMALL_PLATES.filter(x => Array.isArray(k) && k.includes(x)); }
+const kitStepPlate = () => Math.min(5, ...kitSmall());
+function applyKit(){ const sp = kitStepPlate(); for (const id of KIT_SMITH) EX[id].inc = 2 * sp; for (const id of KIT_CABLE) EX[id].inc = sp; for (const id of KIT_DB) EX[id].inc = 5; }
+// the next load up the kit can make, and the heaviest it can make at or under w
+function kitUp(id, w){ if (KIT_DB.has(id)){ const d = HOME_DBS.find(x => x > w + 1e-9); return d == null ? null : d; } const st = EX[id].inc; return (Math.floor(w / st + 1e-9) + 1) * st; }
+function kitDown(id, w){ if (KIT_DB.has(id)){ let d = HOME_DBS[0]; for (const x of HOME_DBS) if (x <= w + 1e-9) d = x; return d; } const st = EX[id].inc; return Math.max(0, Math.floor(w / st + 1e-9) * st); }
+
 // the plan before 6 Nov 2026 (3-set version). Sessions logged then are still scored and shown with it, so history and XP never change.
 const LEGACY_MISSIONS = [
   { id: 'A', dow: 1, day: 'Monday', code: 'Upper A', short: 'Chest', name: 'Chest & Shoulders', mins: 65,
@@ -1522,16 +1562,66 @@ const V10_PICK = {
 };
 const V10_MOVE = Object.assign({}, ...Object.values(V10_PICK));
 const V10_DROP_FOCUS = { A: ['Rear delts'], B: ['Rear delts'], C: ['Biceps', 'Abs'] };
-const MISSIONS = V9_MISSIONS.map(m => { const pick = V10_PICK[m.id]; return { ...m, mins: 45,
+const V10_MISSIONS = V9_MISSIONS.map(m => { const pick = V10_PICK[m.id]; return { ...m, mins: 45,
   focus: m.focus.filter(f => !V10_DROP_FOCUS[m.id].includes(f[0])).map(f => [...f]),
   slots: m.slots.filter(sl => pick[sl.id]).map(sl => {
     const n = { ...sl, id: pick[sl.id], alts: [...sl.alts] }; delete n.mission;
     if (sl.pair && pick[sl.pair]) n.pair = pick[sl.pair]; else delete n.pair;
     return n;
   }) }; });
+// the home plan from 14 Dec 2026 (plan 11): training moved to his home gym (Viking Smith machine with two plate-loaded cable
+// columns, dumbbells 5–25 kg, plates of 5, 10 and 20 kg) and to 4 days a week: Monday, Tuesday, Thursday and Saturday.
+// Same rules: 6 exercises a day, 2 sets each, 6–8 reps (10–15 on lateral raises, face pulls and abs), 3 minutes between sets,
+// about 45 minutes. The 4th day puts back what plan 10 cut: a lateral raise every day (8 sets a week), face pulls twice
+// (4 sets of rear delts), a third curl day, a second chest exercise on Thursday (a low-to-high fly for the upper chest)
+// and a third lat day. Legs stay on Saturday: Smith squat, cable leg curl, cable leg extension. Monday pushes and Tuesday
+// pulls, so nothing is trained hard two days running. Curls and pushdowns run on the cables, paired across the two columns;
+// the dumbbells' 5 kg steps are too big for curls, so they stay as swaps.
+const MISSIONS = [
+  { id: 'A', dow: 1, day: 'Monday', code: 'Push', short: 'Chest', name: 'Chest & Shoulders', mins: 45,
+    focus: [['Upper chest', 1], ['Chest', 1], ['Side delts', 1], ['Triceps', 0], ['Biceps', 0]],
+    slots: [
+      { id: 'A1', ex: 'h_incline_smith', alts: ['h_fly_up'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'A2', ex: 'h_smith_bench', alts: ['h_fly'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'A3', ex: 'h_lateral', alts: [], sets: 2, lo: 10, hi: 15, rest: 180, tech: 'drop' },
+      { id: 'A4', ex: 'h_fly', alts: ['h_fly_up'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'A5', ex: 'h_rope_pushdown', alts: ['h_bar_pushdown', 'h_smith_cgbp'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'A6', tech: 'drop' },
+      { id: 'A6', ex: 'h_cable_curl', alts: ['h_rope_hammer', 'hammer_curl'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'A5', tech: 'myo' }
+    ] },
+  { id: 'B', dow: 2, day: 'Tuesday', code: 'Pull', short: 'Back', name: 'Back & Biceps', mins: 45,
+    focus: [['Lats', 1], ['Side delts', 1], ['Biceps', 1], ['Rear delts', 0], ['Upper back', 0], ['Abs', 0]],
+    slots: [
+      { id: 'B1', ex: 'h_pulldown', alts: ['pullup'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'B2', ex: 'h_row', alts: [], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'B3', ex: 'h_lateral', alts: [], sets: 2, lo: 10, hi: 15, rest: 180, pair: 'B4' },
+      { id: 'B4', ex: 'h_face_pull', alts: [], sets: 2, lo: 10, hi: 15, rest: 180, pair: 'B3' },
+      { id: 'B5', ex: 'h_bayes_curl', alts: ['incline_db_curl', 'h_cable_curl'], sets: 2, lo: 6, hi: 8, rest: 180, tech: 'myo' },
+      { id: 'B6', ex: 'h_crunch', alts: ['decline_situp', 'hanging_leg_raise'], sets: 2, lo: 10, hi: 15, rest: 180 }
+    ] },
+  { id: 'C', dow: 4, day: 'Thursday', code: 'Upper', short: 'Arms', name: 'Chest & Arms', mins: 45,
+    focus: [['Chest', 1], ['Upper chest', 1], ['Side delts', 1], ['Biceps', 1], ['Triceps', 0], ['Lats', 0]],
+    slots: [
+      { id: 'C1', ex: 'h_smith_bench', alts: ['h_fly'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'C2', ex: 'h_fly_up', alts: ['h_incline_smith'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'C3', ex: 'h_close_pulldown', alts: ['pullup'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'C4', ex: 'h_lateral', alts: [], sets: 2, lo: 10, hi: 15, rest: 180 },
+      { id: 'C5', ex: 'h_rope_hammer', alts: ['hammer_curl', 'h_cable_curl'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'C6' },
+      { id: 'C6', ex: 'h_bar_pushdown', alts: ['h_rope_pushdown', 'h_smith_cgbp'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'C5' }
+    ] },
+  { id: 'D', dow: 6, day: 'Saturday', code: 'Lower', short: 'Legs', name: 'Legs & Shoulders', mins: 45,
+    focus: [['Legs', 1], ['Side delts', 1], ['Lats', 0], ['Rear delts', 0]],
+    slots: [
+      { id: 'D1', ex: 'smith_squat', alts: [], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'D2', ex: 'h_leg_curl', alts: [], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'D3', ex: 'h_leg_ext', alts: [], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'D4', ex: 'h_pulldown', alts: ['pullup'], sets: 2, lo: 6, hi: 8, rest: 180 },
+      { id: 'D5', ex: 'h_lateral', alts: [], sets: 2, lo: 10, hi: 15, rest: 180, pair: 'D6', tech: 'partials' },
+      { id: 'D6', ex: 'h_face_pull', alts: [], sets: 2, lo: 10, hi: 15, rest: 180, pair: 'D5' }
+    ] }
+];
 // every plan Chisel has used. A session carries pv (its plan version); sessions without one are plan 1.
-const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: V9_MISSIONS, 10: MISSIONS };
-const PLAN_V = 10;
+const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: V9_MISSIONS, 10: V10_MISSIONS, 11: MISSIONS };
+const PLAN_V = 11, HOME_PLAN = 11;
 const PLAN_M = {}, PLAN_S = {};
 for (const [v, list] of Object.entries(PLANS)){ PLAN_M[v] = {}; PLAN_S[v] = {}; list.forEach(m => { PLAN_M[v][m.id] = m; m.slots.forEach(s => { s.mission = m.id; PLAN_S[v][s.id] = s; }); }); }
 const MISSION_BY_ID = PLAN_M[PLAN_V], SLOT_BY_ID = PLAN_S[PLAN_V];
@@ -1540,7 +1630,22 @@ const planOf = s => !s ? PLAN_V : (s.pv >= 2 ? Math.min(PLAN_V, Math.floor(s.pv)
 const isLegacy = s => !!s && planOf(s) < PLAN_V;
 const slotsOf = s => PLAN_M[planOf(s)][s.m].slots;
 const slotById = (id, s) => PLAN_S[planOf(s)][id];
-const SCHEDULE = { 1: 'A', 4: 'B', 6: 'C' };
+// the week: at the gym Mon, Thu, Sat (A, B, C) until Sunday 13 Dec 2026; at home Mon, Tue, Thu, Sat (A, B, C, D) from
+// Monday 14 Dec. Each week is judged by its own schedule, so the old 3-mission weeks stay full weeks.
+const HOME_FROM = '2026-12-14';
+const SCHED_GYM = { 1: 'A', 4: 'B', 6: 'C' }, SCHED_HOME = { 1: 'A', 2: 'B', 4: 'C', 6: 'D' };
+const SCHEDULE = SCHED_HOME;
+const ALL_M = ['A', 'B', 'C', 'D'];
+const schedOf = date => mondayOf(date) >= HOME_FROM ? SCHED_HOME : SCHED_GYM;
+const weekMissions = date => Object.values(schedOf(date));
+const weekGoal = date => weekMissions(date).length;
+function dowIn(m, date){ const sc = schedOf(date); for (const k in sc) if (sc[k] === m) return +k; return 8; }
+const atHome = s => planOf(s) >= HOME_PLAN;
+const missionOf = s => PLAN_M[planOf(s)][s.m] || MISSION_BY_ID[s.m];
+const NUM_W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+const numWord = n => NUM_W[n] || String(n);
+const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+const andList = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a.join('');
 
 /* ---------- body stages: the 10 pictures, Very Skinny → Max Muscular ---------- */
 const STAGES = [
@@ -1594,7 +1699,7 @@ const stageImg = n => `statue-${clamp(n, 1, 10)}.webp`;
 
 const PHASES = {
   cal:   { n: 'Calibration', rir: 'Stop every set with 2–3 reps left in the tank.', note: 'Learn the lifts and find your working weights. Strength climbs fast in these weeks.' },
-  build: { n: 'Build', rir: 'First set: stop 1 rep short of failure. Last set: go to failure, except on barbell presses and the hack squat, where you stop 1 rep short.', note: 'Beat the logbook: one more rep or a little more weight than last time.' },
+  build: { n: 'Build', rir: 'First set: stop 1 rep short of failure. Last set: go to failure, except on Smith presses and Smith squats, where you stop 1 rep short: you train alone.', note: 'Beat the logbook: one more rep or a little more weight than last time.' },
   rec:   { n: 'Recovery', rir: 'Half the sets, same weights, about 3 reps left in the tank.', note: 'A deload. Joints and nerves catch up and you come back stronger.' },
   od:    { n: 'Overdrive', rir: 'Build effort, plus your unlocked techniques on the last set.', note: 'Recovery week reset you. Push hard for three weeks.' }
 };
@@ -1605,7 +1710,7 @@ function plannedSets(slot, ph){ if (ph === 'rec') return Math.ceil(slot.sets / 2
 
 const SKILLS = [
   { lv: 5,  key: 'tempo',    n: 'Tempo', d: 'Lower every isolation rep over 3 seconds. Same weight, more growth.' },
-  { lv: 10, key: 'drop',     n: 'Drop set', d: 'Overdrive weeks: on the last set of lateral raises and rope pushdowns, hit your reps, drop the weight 25–30% and go to failure again.' },
+  { lv: 10, key: 'drop',     n: 'Drop set', d: 'Overdrive weeks: on the last set of lateral raises and rope pushdowns, hit your reps, pull a plate off and go to failure again.' },
   { lv: 15, key: 'myo',      n: 'Myo-reps', d: 'Overdrive weeks: after the last curl set, rest 5 deep breaths and do 3–4 more reps. Repeat twice.' },
   { lv: 20, key: 'partials', n: 'Lengthened partials', d: 'Overdrive weeks: when lateral raises hit failure, keep going with half reps in the bottom half of the movement.' },
   { lv: 25, key: 'spec',     n: 'Specialization', d: 'Ask the Oracle for a 6-week shoulder or arm specialization block.' }
@@ -1624,7 +1729,7 @@ const RANKS = [
 const ACH = [
   { id: 'first',     n: 'First Strike',     t: 1, i: 'chisel', d: 'Complete your first mission.' },
   { id: 'nike',      n: "Nike's Touch",     t: 1, i: 'wing',   d: 'Set your first personal record.' },
-  { id: 'fullweek',  n: 'Full Week',        t: 1, i: 'laurel', d: 'Missions A, B and C in one week.' },
+  { id: 'fullweek',  n: 'Full Week',        t: 1, i: 'laurel', d: 'Every mission in one week.' },
   { id: 'labors',    n: 'Twelve Labors',    t: 2, i: 'column', d: 'Complete 12 missions.' },
   { id: 'month',     n: 'Iron Month',       t: 2, i: 'laurel', d: 'Four full weeks in a row.' },
   { id: 'season',    n: 'Season One',       t: 3, i: 'laurel', d: '30 missions inside the first 12 weeks.' },
@@ -1633,7 +1738,7 @@ const ACH = [
   { id: 'pr100',     n: 'Unbreakable',      t: 3, i: 'bolt',   d: 'Set 100 personal records.' },
   { id: 'bench60',   n: 'One Plate',        t: 2, i: 'plate',  d: 'Bench press 60 kg for a set of 6.' },
   { id: 'bwbench',   n: 'Bodyweight Bench', t: 2, i: 'plate',  d: 'Bench your bodyweight for a set of 6.' },
-  { id: 'squat100',  n: 'Two Plates Deep',  t: 3, i: 'plate',  d: 'Hack squat 100 kg for a set of 6.' },
+  { id: 'squat100',  n: 'Two Plates Deep',  t: 3, i: 'plate',  d: 'Squat 100 kg for a set of 6.' },
   { id: 'atlas',     n: 'Atlas',            t: 2, i: 'globe',  d: 'Lift 100,000 kg in total.' },
   { id: 'oracle',    n: 'The Oracle Sees',  t: 1, i: 'eye',    d: 'Do 4 weekly check-ins.' },
   { id: 'asclepius', n: 'Asclepius',        t: 1, i: 'staff',  d: 'Finish a full Recovery week.' },
@@ -1645,32 +1750,34 @@ const TIER_NAME = { 1: 'Bronze', 2: 'Silver', 3: 'Gold' };
 const TIPS = [
   'Log only working sets. Warm-ups don’t count.',
   'Beat the logbook: one more rep or a little more weight than last time.',
-  'Side delts recover fast, so they show up in all three missions.',
+  'Side delts recover fast, so they show up in all four missions.',
   'Lower every rep under control. About 2 seconds down.',
-  'Machine taken? Use Swap. Same muscle, same XP.',
+  'Want a different variation? Use Swap. Same muscle, same XP.',
   'Sharp or joint pain means stop. Muscle burn is fine.',
   'Missed a day? Do the next mission on your next free day and keep the order.',
   'Triceps are about two-thirds of your upper arm. Big arms need both sides.',
-  'Upper chest fills out a T-shirt. That’s why incline pressing opens Monday and Saturday.',
+  'Upper chest fills out a T-shirt. That’s why the incline Smith press opens Monday and Thursday has a low-to-high fly.',
   'Lateral raises live at 10–15 reps. Light and strict beats heavy and swung: the side delt does the work only when nothing else helps.',
   'Check in at the same time each week, ideally first thing in the morning.',
   'Progress photos every 4 weeks: same light, phone at chest height about 2 m away, front, side and back. The mirror lies day to day.',
   'Weigh in first thing in the morning, after the bathroom, before food or water. That’s the only number worth comparing.',
-  'A 4th session in a week earns no XP. You grow on the days between.',
+  'A 5th session in a week earns no XP. You grow on the days between.',
   'New exercise? Watch its 3D demo first. Copy the path, not the speed.',
   'Full range beats heavy half reps. Stretch at the bottom, squeeze at the top.',
   'When form breaks, the set is over. That rep wouldn’t count anyway.',
-  'Exercises marked “Pair with” alternate sets. Each muscle gets about 7 minutes before its next set, so you get more reps.',
+  'Exercises marked “Pair with” alternate sets on your two cable columns. Set both up first, then just switch sides.',
   'Only 2 sets each, so make them count: the last set ends when you can’t do another clean rep.',
-  'No shoulder press on purpose: bench and incline already work your front delts. Lateral raises build the width.',
-  'Seated dip machine: keep your chest up and push straight down. It’s the heaviest triceps work in the plan, so load it.'
+  'No shoulder press on purpose: the Smith bench and incline already work your front delts. Lateral raises build the width.',
+  'Training alone: set the Smith safety stops just under your lowest point on presses and squats. They’re your spotter.',
+  'Cables: log the plates on the carriage, not what it feels like. The carriage itself isn’t counted.',
+  'Small steps beat big ones: with 2.5 and 1.25 kg plates the Smith bar can go up 2.5 kg at a time. Tick them in Settings when you have them.'
 ];
 
 /* ---------- state ---------- */
 let docs = {};
 let DEV = 'd' + Math.random().toString(36).slice(2, 10);
 function defaultProfile(){
-  return { v: 1, name: 'Faris', startDate: mondayOf(todayStr()), weight: null, sound: true, haptics: true, wake: true, swaps: {}, _t: 0 };
+  return { v: 1, name: 'Faris', startDate: mondayOf(todayStr()), weight: null, sound: true, haptics: true, wake: true, swaps: {}, kit: [], _t: 0 };
 }
 function P(){
   if (!docs.profile || typeof docs.profile !== 'object') docs.profile = defaultProfile();
@@ -1693,6 +1800,7 @@ function P(){
 // Plan 9: Saturday is legs. C2–C5 are the leg press, leg extension, seated leg curl and calf raise, C6 the lat pulldown
 // and C7 the incline curl. Monday gains a reverse pec-deck (A7), so A7–A9 move to A8–A10.
 // Plan 10: 6 exercises a day; the kept ones are renumbered by V10_MOVE.
+// Plan 11: the home gym, 4 days a week. Every saved swap pointed at a gym machine, so they all go.
 function migratePlan(){
   const p = P(); const from = p.plan >= 2 ? p.plan : 1; if (from >= PLAN_V) return false;
   // a brand-new profile has nothing to move, and must not be marked as changed or it would overwrite the cloud copy
@@ -1772,7 +1880,7 @@ function migratePlan(){
     // 6 exercises a day: kept slots move to their new numbers (V10_MOVE) with their swaps; swaps of slots that are gone are dropped.
     const old = sw; sw = {};
     for (const [k, v] of Object.entries(old)) if (V10_MOVE[k]) sw[V10_MOVE[k]] = v;
-    for (const m of MISSIONS) for (const sl of m.slots){
+    for (const m of V10_MISSIONS) for (const sl of m.slots){
       const v = sw[sl.id]; if (!v) continue;
       if (v === sl.ex || m.slots.some(o => o.id !== sl.id && (sw[o.id] || o.ex) === v)) delete sw[sl.id];
     }
@@ -1782,6 +1890,16 @@ function migratePlan(){
       if (x.date !== t || planOf(x) !== 9) continue;
       if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
       x.sets = {}; delete x.ord; x.pv = 10; touch(monthId(t));
+    }
+  }
+  if (from < 11){
+    sw = {};
+    // a session started today on plan 10 with nothing logged yet switches to the home plan
+    const t = todayStr(); const md = docs[monthId(t)];
+    for (const x of Object.values((md && md.sessions) || {})){
+      if (x.date !== t || planOf(x) !== 10) continue;
+      if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
+      x.sets = {}; delete x.ord; x.pv = 11; touch(monthId(t));
     }
   }
   p.swaps = sw; p.plan = PLAN_V;
@@ -1847,6 +1965,7 @@ const mxpFor = m => m <= 1 ? 0 : 60 * Math.pow(m - 1, 1 / 0.6);
 /* ---------- the game engine ---------- */
 function bodyweightOn(date, checkins){ let bw = null; for (const c of checkins){ if (c.date > date) break; if (+c.weight > 0) bw = +c.weight; } return bw || (+P().weight || null); }
 function compute(){
+  applyKit();
   const sessions = allSessions(), checkins = allCheckins();
   const ev = [], bests = {}, info = {}, weeks = {};
   const muscleXP = {}, stageWk = {}; for (const k in MUSCLES){ muscleXP[k] = 0; stageWk[k] = 0; }
@@ -1854,10 +1973,10 @@ function compute(){
   let prTotal = 0, volume = 0, missions = 0, setsTotal = 0;
   const today = todayStr();
   for (const s of sessions){
-    const mission = MISSION_BY_ID[s.m];
+    const mission = missionOf(s);
     const wk = mondayOf(s.date);
     const ph = PHASES[s.ph] ? s.ph : phaseOf(weekNum(s.date));
-    const earning = !perDay[s.date] && (perWeek[wk] || 0) < 3;
+    const earning = !perDay[s.date] && (perWeek[wk] || 0) < weekGoal(wk);
     let planned = 0, done = 0, any = false;
     const prs = [], ready = [], credit = {};
     for (const slot of slotsOf(s)){
@@ -1876,7 +1995,7 @@ function compute(){
     }
     if (!any){ info[s.id] = { empty: true, planned, done: 0, earning: false, xp: 0, prs: [], ready: [], ph, wk }; continue; }
     perDay[s.date] = (perDay[s.date] || 0) + 1;
-    // only sessions that earn count toward the 3 a week, so a stray second session on Monday can't cost you Saturday's XP
+    // only sessions that earn count toward the week's missions (3 at the gym, 4 at home), so a stray second session on Monday can't cost you Saturday's XP
     if (earning) perWeek[wk] = (perWeek[wk] || 0) + 1;
     const complete = done >= Math.ceil(planned * 0.8), flawless = done >= planned;
     if (earning){ const wsv = WEEKLY_SETS_V[planOf(s)] || WEEKLY_SETS; for (const m in credit){ muscleXP[m] += credit[m] * 10; if (!SCAN0 || s.date >= SCAN0.date) stageWk[m] += credit[m] / Math.max(1, wsv[m] || 0); } if (complete) missions++; }
@@ -1887,8 +2006,8 @@ function compute(){
   const fullWeeks = new Set();
   for (const wk of Object.keys(weeks).sort()){
     const list = weeks[wk].list.filter(s => info[s.id].earning && info[s.id].complete);
-    const seen = new Set(); let fullDate = null;
-    for (const s of list){ seen.add(s.m); if (seen.size === 3 && !fullDate) fullDate = s.date; }
+    const seen = new Set(); let fullDate = null; const goal = weekGoal(wk);
+    for (const s of list){ seen.add(s.m); if (seen.size === goal && !fullDate) fullDate = s.date; }
     if (fullDate){ fullWeeks.add(wk); weeks[wk].fullDate = fullDate; }
   }
   const streakBefore = wk => { let n = 0, w = addDays(wk, -7); while (fullWeeks.has(w)){ n++; w = addDays(w, -7); } return n; };
@@ -1898,10 +2017,10 @@ function compute(){
     const base = i.done * 10 + (i.complete ? 100 : 0) + (i.flawless ? 50 : 0);
     const prXP = Math.min(4, i.prs.length) * 30;
     i.mult = mult; i.base = base; i.prXP = prXP; i.xp = Math.round(base * mult) + prXP;
-    ev.push({ date: s.date, xp: Math.round(base * mult), kind: 'mission', label: `Mission ${s.m} · ${MISSION_BY_ID[s.m].name}`, sub: `${i.done}/${i.planned} sets${i.complete ? '' : (s.date === today ? ' · in progress' : ' · not complete')}${mult > 1 ? ` · streak ×${mult.toFixed(1)}` : ''}` });
+    ev.push({ date: s.date, xp: Math.round(base * mult), kind: 'mission', label: `Mission ${s.m} · ${missionOf(s).name}`, sub: `${i.done}/${i.planned} sets${i.complete ? '' : (s.date === today ? ' · in progress' : ' · not complete')}${mult > 1 ? ` · streak ×${mult.toFixed(1)}` : ''}` });
     if (prXP) ev.push({ date: s.date, xp: prXP, kind: 'pr', label: `${i.prs.length} personal record${i.prs.length > 1 ? 's' : ''}`, sub: i.prs.slice(0, 3).map(p => EX[p.exId].n).join(', ') });
   }
-  for (const wk of fullWeeks) ev.push({ date: weeks[wk].fullDate, xp: 150, kind: 'week', label: 'Full week', sub: 'Missions A, B and C' });
+  for (const wk of fullWeeks) ev.push({ date: weeks[wk].fullDate, xp: 150, kind: 'week', label: 'Full week', sub: `Missions ${andList(weekMissions(wk))}` });
   const ciWeeks = new Set();
   for (const c of checkins){
     const wk = mondayOf(c.date); if (ciWeeks.has(wk)) continue; ciWeeks.add(wk);
@@ -1928,9 +2047,9 @@ function evalAch(sessions, info, weeks, fullWeeks, checkins){
       for (const x of doneSets(rec)){
         const wt = +x.w || 0, r = +x.r;
         vol += wt * r; if (!A.atlas && vol >= 100000) A.atlas = s.date;
-        if (!A.bench60 && (exId === 'bench' || exId === 'smith_bench') && wt >= 60 && r >= 6) A.bench60 = s.date;
-        if (!A.squat100 && (exId === 'hack_squat' || exId === 'squat') && wt >= 100 && r >= 6) A.squat100 = s.date;
-        if (!A.bwbench && exId === 'bench' && r >= 6){ const bw = bodyweightOn(s.date, checkins); if (bw && wt >= bw) A.bwbench = s.date; }
+        if (!A.bench60 && (exId === 'bench' || exId === 'smith_bench' || exId === 'h_smith_bench') && wt >= 60 && r >= 6) A.bench60 = s.date;
+        if (!A.squat100 && (exId === 'hack_squat' || exId === 'squat' || exId === 'smith_squat') && wt >= 100 && r >= 6) A.squat100 = s.date;
+        if (!A.bwbench && (exId === 'bench' || exId === 'smith_bench' || exId === 'h_smith_bench') && r >= 6){ const bw = bodyweightOn(s.date, checkins); if (bw && wt >= bw) A.bwbench = s.date; }
       }
     }
     if (i.prs.length){ if (!A.nike) A.nike = s.date; const before = prs; prs += i.prs.length; if (before < 25 && prs >= 25) A.pr25 = s.date; if (before < 100 && prs >= 100) A.pr100 = s.date; }
@@ -1964,18 +2083,53 @@ function lastRecord(exId, beforeDate){
   }
   return fallback;
 }
+// Home kit: the Smith bar moves in two of the smallest plate, a cable carriage in one, dumbbells in 5 kg. A step is taken
+// only once the last session's best set says it will land inside the rep range (Epley, with half a rep of slack); until
+// then the weight stays and the reps keep climbing past the top of the range: double progression with a longer runway.
+// The home Smith and cable lifts have their own ids, so only the dumbbell curls carry gym history into home sessions.
+function twinHint(exId){
+  for (const tw of HOME_TWIN[exId] || []){ const r = lastRecord(tw, todayStr()); if (r) return ` Last gym session: ${EX[tw].n.replace(' (gym)', '')}, ${fmtKg(r.sets[0].w)} kg × ${r.sets.map(x => x.r).join(', ')}. Your Smith may feel different, so use it as a rough guide.`; }
+  return '';
+}
+function kitStep(exId, sets, lo){
+  const topW = +sets[0].w || 0; const base = kitDown(exId, topW); const nw = kitUp(exId, topW);
+  if (nw == null) return { topW, base, nw: null, up: false };
+  const best = Math.max(0, ...sets.map(x => (+x.w || 0) * (1 + (+x.r || 0) / 30)));
+  const up = !(base > 0) || 30 * (best / nw - 1) >= lo - .5;
+  return { topW, base, nw, up, need: up ? 0 : Math.max(1, Math.ceil((29.5 + lo) * nw / base - 30 - 1e-6)) };
+}
+function kitSuggest(slot, exId, L, allTop, reps, last, ph){
+  if (!onKit(exId)) return null;
+  const k = kitStep(exId, L.sets, slot.lo); const same = k.base === k.topW ? 'Same weight' : `Use ${fmtKg(k.base)} kg`;
+  if (L.date < HOME_FROM && ph !== 'rec'){
+    const start = KIT_DB.has(exId) ? HOME_DBS.reduce((a, d) => Math.abs(d - k.topW) < Math.abs(a - k.topW) ? d : a, HOME_DBS[0]) : (k.base || kitUp(exId, 0));
+    const nx = kitUp(exId, start);
+    return { w: start, last, text: `First time at home, so the gym’s numbers are only a guide. Start at ${fmtKg(start)} kg${nx != null ? `; if set 1 goes past ${slot.hi + 2} reps, use ${fmtKg(nx)} kg for set 2` : ''}.` };
+  }
+  if (!allTop) return k.base !== k.topW ? { w: k.base, last, text: `Your plates make ${fmtKg(k.base)} kg here. Beat ${reps} reps.` } : null;
+  if (k.nw == null) return { w: k.base, last, text: `That’s your heaviest dumbbell. Same weight: add a rep each time and lower over 3 seconds.` };
+  if (k.up) return { w: k.nw, last, up: true, text: `Add weight: ${fmtKg(k.nw)} kg. You hit the top of the range.` };
+  const step = fmtKg(k.nw - k.base);
+  if (k.need <= slot.hi + 6) return { w: k.base, last, text: `${same}, more reps: get ${k.need} on your first set, then go up to ${fmtKg(k.nw)} kg. A ${step} kg jump now would drop you under ${slot.lo}.` };
+  const goal = k.need <= slot.hi + 12 ? `: get ${k.need} on your first set, then go up to ${fmtKg(k.nw)} kg` : '';
+  if (KIT_DB.has(exId)) return { w: k.base, last, text: `${same}, more reps${goal}. The next dumbbell is ${step} kg heavier, a big jump; the cable swap moves in smaller steps.` };
+  const sp = kitStepPlate();
+  if (sp > 1.25) return { w: k.base, last, text: goal ? `${same}, more reps${goal}. With ${sp > 2.5 ? '2.5 and 1.25' : '1.25'} kg plates you could go up sooner; tick them in Settings once you have them.` : `${same}, more reps. A ${step} kg jump is too big from here; ${sp > 2.5 ? '2.5 and 1.25' : '1.25'} kg plates fix that. Tick them in Settings once you have them.` };
+  return { w: k.base, last, text: `${same}, more reps: get ${k.need} on your first set, then go up to ${fmtKg(k.nw)} kg.` };
+}
 function suggestion(slot, exId, ph){
   const ex = EX[exId]; const L = lastRecord(exId, todayStr());
-  if (!L) return { w: null, text: ex.k === 'bw' ? `First time: do as many clean reps as you can, up to ${slot.hi}.` : `First time: pick a weight you could lift about ${slot.hi + 2} times. Do ${slot.lo}–${slot.hi} reps and stop with 2–3 left.` };
+  if (!L) return { w: null, text: ex.k === 'bw' ? `First time: do as many clean reps as you can, up to ${slot.hi}.` : `First time: pick a weight you could lift about ${slot.hi + 2} times. Do ${slot.lo}–${slot.hi} reps and stop with 2–3 left.${KIT_CABLE.has(exId) ? ' Log the plates on the carriage.' : ''}${twinHint(exId)}` };
   const reps = L.sets.map(x => x.r).join(', ');
   const topW = L.sets[0].w;
   const n = Math.min(L.planned, slot.sets);
   const allTop = L.sets.length >= n && L.sets.slice(0, n).every(x => x.r >= slot.hi);
   const last = ex.k === 'bw' ? `Last time: ${reps} reps${topW ? ` with +${fmtKg(topW)} kg` : ''}` : `Last time: ${fmtKg(topW)} kg × ${reps}`;
-  if (ph === 'rec') return { w: topW || null, last, text: `Recovery week: same weight, half the sets, stop 3 reps short.` };
+  if (ph === 'rec') return { w: (onKit(exId) ? kitDown(exId, topW) : topW) || null, last, text: `Recovery week: same weight, half the sets, stop 3 reps short.` };
   if (ex.k === 'bw') return allTop ? { w: topW || null, last, up: true, text: `You hit ${slot.hi}+ every set. Slow the reps down or add a little weight.` } : { w: topW || null, last, text: `Beat ${reps} reps.` };
   // the rep range moved up since last time (laterals went from 6–8 to 10–15), so the old weight is too heavy for it
   if (L.hi < slot.lo && topW > 0){ const st = ex.inc || 1; const nw = Math.max(st, Math.round(topW * 0.85 / st) * st); return { w: nw, last, text: `New rep range: ${slot.lo}–${slot.hi}. Go a little lighter, about ${fmtKg(nw)} kg, with strict reps.` }; }
+  const kit = kitSuggest(slot, exId, L, allTop, reps, last, ph); if (kit) return kit;
   if (allTop){ const nw = Math.round((topW + ex.inc) * 4) / 4; return { w: nw, last, up: true, text: `Add weight: ${fmtKg(nw)} kg${ex.k === 'mc' || ex.k === 'cb' ? ' (or the next pin)' : ''}. You hit the top of the range.` }; }
   return { w: topW, last, text: `Same weight. Beat ${reps} reps.` };
 }
@@ -1987,8 +2141,8 @@ function suggestion(slot, exId, ph){
 const FC_TAU = 26;
 const FC_RIR = { cal: 2.5, build: 1, od: 1, rec: 3 };
 const FC_WORK_RIR = 1;
-const FC_LOWER = new Set(['squat', 'hack_squat', 'rdl', 'smith_rdl', 'leg_press']);
-const FC_COMPOUND = new Set(['bench', 'smith_bench', 'chest_press', 'incline_machine', 'incline_bb', 'incline_smith', 'lat_pulldown', 'pullup', 'close_pulldown', 'machine_row', 'bb_row', 'cable_row', 'shoulder_press', 'smith_ohp', 'dips', 'machine_dip', 'smith_cgbp', ...FC_LOWER]);
+const FC_LOWER = new Set(['squat', 'hack_squat', 'rdl', 'smith_rdl', 'leg_press', 'smith_squat']);
+const FC_COMPOUND = new Set(['h_smith_bench', 'h_incline_smith', 'h_smith_cgbp', 'h_pulldown', 'h_close_pulldown', 'h_row', 'bench', 'smith_bench', 'chest_press', 'incline_machine', 'incline_bb', 'incline_smith', 'lat_pulldown', 'pullup', 'close_pulldown', 'machine_row', 'bb_row', 'cable_row', 'shoulder_press', 'smith_ohp', 'dips', 'machine_dip', 'smith_cgbp', ...FC_LOWER]);
 const FC_PLATES = new Set(['bench', 'incline_bb', 'squat', 'rdl', 'bb_row']);
 function fcBaseRate(exId){ return FC_LOWER.has(exId) ? .025 : FC_COMPOUND.has(exId) ? .018 : .013; }
 const e1rm = (load, reps, rir) => load * (1 + (reps + rir) / 30);
@@ -2022,7 +2176,7 @@ function fcAdherence(info){
   const ss = allSessions(); if (!ss.length) return 1;
   const end = todayStr(); const from = ss[0].date; const start = daysBetween(from, end) > 27 ? addDays(end, -27) : from;
   // today only counts once it's done, so a training day doesn't drag the number down before you've trained
-  let due = 0; for (let d = start; d < end; d = addDays(d, 1)) if (SCHEDULE[isoDow(d)]) due++;
+  let due = 0; for (let d = start; d < end; d = addDays(d, 1)) if (schedOf(d)[isoDow(d)]) due++;
   if (due < 1) return 1;
   const trained = s => info ? !!(info[s.id] && info[s.id].earning) : slotsOf(s).some(sl => doneSets(s.sets && s.sets[sl.id]).length);
   const n = ss.filter(s => s.date >= start && s.date <= end && trained(s)).length;
@@ -2165,6 +2319,13 @@ const VIZ = {
   squat: { p: 'squat' }, hack_squat: { p: 'hack' }, rdl: { p: 'hinge' }, smith_rdl: { p: 'hinge', smith: 1 },
   leg_press: { p: 'legpress' }, lp_calf: { p: 'legpress', v: 'calf' }, leg_curl: { p: 'legcurl' }, seated_leg_curl: { p: 'seatcurl' }, back_ext: { p: 'backext' }, leg_ext: { p: 'legext' },
   calf_raise: { p: 'calf' }, hanging_leg_raise: { p: 'hang' }, captains_chair: { p: 'captain' }, decline_situp: { p: 'declsit' },
+  // the home gym
+  h_incline_smith: { p: 'press', v: 'incline', smith: 1 }, h_smith_bench: { p: 'press', smith: 1 }, h_smith_cgbp: { p: 'press', smith: 1, v: 'close' },
+  smith_squat: { p: 'squat', smith: 1 }, h_leg_curl: { p: 'legcurl', v: 'cable' }, h_leg_ext: { p: 'legext', v: 'cable' },
+  h_lateral: { p: 'lateral', v: 'cable' }, h_fly: { p: 'fly', v: 'cable' }, h_fly_up: { p: 'fly', v: 'low' },
+  h_rope_pushdown: { p: 'pushdown', v: 'rope' }, h_bar_pushdown: { p: 'pushdown', v: 'bar' },
+  h_pulldown: { p: 'pulldown' }, h_close_pulldown: { p: 'pulldown', v: 'close' }, h_row: { p: 'row', v: 'cable' }, h_face_pull: { p: 'facepull' },
+  h_cable_curl: { p: 'curl', v: 'cable' }, h_rope_hammer: { p: 'curl', v: 'rope' }, h_bayes_curl: { p: 'curl', v: 'bayes' }, h_crunch: { p: 'crunch' },
   __statue: { p: 'statue' }
 };
 // muscle regions on the statue, as they are named to the lifter
@@ -2207,7 +2368,14 @@ const WORKS = {
   squat: W(['quads', 'glutes'], ['hamstrings', 'lowerBack']), hack_squat: W(['quads', 'glutes'], ['hamstrings']), leg_press: W(['quads', 'glutes'], ['hamstrings']),
   rdl: W(['hamstrings', 'glutes'], ['lowerBack', 'forearms']), smith_rdl: W(['hamstrings', 'glutes'], ['lowerBack']),
   leg_curl: W(['hamstrings'], ['calves']), seated_leg_curl: W(['hamstrings'], ['calves']), back_ext: W(['glutes', 'hamstrings'], ['lowerBack']), leg_ext: W(['quads']),
-  calf_raise: W(['calves']), lp_calf: W(['calves'])
+  calf_raise: W(['calves']), lp_calf: W(['calves']),
+  h_incline_smith: W(['upperChest'], ['frontDelts', 'triceps']), h_smith_bench: W(['chest'], ['frontDelts', 'triceps']), h_smith_cgbp: W(['triceps', 'chest'], ['frontDelts']),
+  smith_squat: W(['quads', 'glutes'], ['hamstrings']), h_leg_curl: W(['hamstrings'], ['calves']), h_leg_ext: W(['quads']),
+  h_lateral: W(['sideDelts'], ['traps']), h_fly: W(['chest'], ['frontDelts']), h_fly_up: W(['upperChest'], ['frontDelts']),
+  h_rope_pushdown: W(['triceps']), h_bar_pushdown: W(['triceps']),
+  h_pulldown: W(['lats'], ['upperBack', 'biceps', 'rearDelts']), h_close_pulldown: W(['lats'], ['upperBack', 'biceps']), h_row: W(['upperBack', 'lats'], ['rearDelts', 'biceps']),
+  h_face_pull: W(['rearDelts'], ['upperBack', 'traps']), h_cable_curl: W(['biceps'], ['forearms']), h_rope_hammer: W(['biceps', 'forearms']), h_bayes_curl: W(['biceps'], ['forearms']),
+  h_crunch: W(['abs'], ['obliques'])
 };
 const worksOf = ex => WORKS[ex] || W([]);
 // game muscle groups → statue regions (Progress muscle map)
@@ -2987,6 +3155,16 @@ const Viz = (() => {
         update(p, b, d){ const h = b.H[0].x > b.H[1].x ? b.H[0] : b.H[1]; d.cab.set(pul, h); d.g.set(h, V(0, 0, 1), .1); d.stk.set(cableLift(d, 0, pul.distanceTo(h))); } };
     },
     fly(o){
+      if (o.v === 'low'){
+        // low-to-high cable fly: both pulleys at the bottom, palms up, the hands sweep up and in to meet at upper-chest height
+        const P = V(0, .94, 0), U = NV(0, 1, .1), F = NV(0, -.1, 1); const B = fr(P, U, F); const S = [B.at(.19, .45, 0), B.at(-.19, .45, 0)];
+        const pul = sym(1.02, .16, -.05);
+        const hand = (i, p) => { const s = i ? -1 : 1; const a = V(s * .34, -.42, .1), b = V(s * .03, -.05, .46); return S[i].clone().add(a.lerp(b, p).normalize().multiplyScalar(mix(.56, .5, p))); };
+        return { cam: { az: 14, el: 12, d: 5.0, t: [0, 1.05, .15] }, tempo: ['Sweep up', 'Lower'],
+          build(c){ const stk = [c.stack(1.15, 0, 2.1, Math.PI / 2), c.stack(-1.15, 0, 2.1, Math.PI / 2)]; const pm = pul.map(q => c.pulley(q)); return { stk, cab: [c.cable(pm[0]), c.cable(pm[1])], g: [c.grip(), c.grip()] }; },
+          pose(p){ return { P, U, F, hands: [hand(0, p), hand(1, p)], ePole: [B.at(.55, .1, -.3), B.at(-.55, .1, -.3)], feet: [V(.13, .075, .14), V(-.13, .075, -.12)], kPole: sym(.16, .55, 1.2) }; },
+          update(p, b, d){ for (let i = 0; i < 2; i++){ const h = b.H[i], k = h.x > 0 ? 0 : 1; d.cab[k].set(pul[k], h); d.g[i].set(h, V(1, 0, 0), .11); d.stk[k].set(cableLift(d, k, pul[k].distanceTo(h))); } } };
+      }
       if (o.v === 'cable'){
         const P = V(0, .94, 0), U = NV(0, 1, .18), F = NV(0, -.18, 1); const B = fr(P, U, F); const S = [B.at(.19, .45, 0), B.at(-.19, .45, 0)];
         const pul = sym(1.02, 1.98, .02);
@@ -3045,6 +3223,18 @@ const Viz = (() => {
         update(p, b, d){ d.bar.set(b.H[0], b.H[1], camber(b)); } };
     },
     curl(o){
+      if (o.v === 'bayes'){
+        // Bayesian cable curl: facing away from the low pulley in a staggered stance. The working elbow stays behind the
+        // body, so the biceps starts long; the hand curls forward to the shoulder
+        const P = V(0, .94, .05), U = NV(0, 1, .1), F = NV(0, -.1, 1); const B = fr(P, U, F);
+        const S = B.at(.19, .45, 0), E = S.clone().add(V(.03, -.265, -.11)), ua = E.clone().sub(S).normalize();
+        const fwd = F.clone().addScaledVector(ua, -F.dot(ua)).normalize(), pul = V(.2, .14, -.8);
+        const hand = p => { const th = mix(8, 132, p) * D; return E.clone().addScaledVector(ua, Math.cos(th) * .28).addScaledVector(fwd, Math.sin(th) * .28); };
+        return { cam: { az: 72, el: 8, d: 4.4, t: [0, 1.0, -.15] }, thumbP: .55, tempo: ['Curl', 'Lower'],
+          build(c){ const stk = c.stack(.2, -1.0, 2.1); const pm = c.pulley(pul); return { stk, cab: c.cable(pm), g: c.grip() }; },
+          pose(p){ const H = hand(p); return { P, U, F, hands: [H, B.at(-.24, -.02, .06)], grip: [V(1, 0, 0), V(0, 0, 1)], ePole: [pole(S, E, H), B.at(-.6, .25, -.3)], feet: [V(.13, .075, -.14), V(-.13, .075, .2)], kPole: sym(.16, .55, 1.2) }; },
+          update(p, b, d){ const i = b.H[0].x > b.H[1].x ? 0 : 1; const h = b.H[i]; d.cab.set(pul, h); d.g.set(h, V(1, 0, 0), .11); d.stk.set(cableLift(d, 0, pul.distanceTo(h))); } };
+      }
       const P = V(0, .94, 0), U = V(0, 1, 0), F = V(0, 0, 1), S = [V(.19, 1.39, 0), V(-.19, 1.39, 0)];
       const w = o.v === 'hammer' ? .26 : (o.v === 'rope' ? .12 : .2);
       const ew = o.v === 'rope' ? .25 : .235, Eb = [V(ew, 1.105, .05), V(-ew, 1.105, .05)];
@@ -3098,7 +3288,18 @@ const Viz = (() => {
         pose(p){ const th = mix(18, 74, p) * D; const P = V(0, .56, mix(.06, -.04, p)); const U = V(0, Math.cos(th), Math.sin(th)), F = V(0, -Math.sin(th), Math.cos(th)); const B = fr(P, U, F); return { P, U, F, hands: [B.at(.165, .63, .04), B.at(-.165, .63, .04)], ePole: [B.at(.3, .25, .35), B.at(-.3, .25, .35)], feet: sym(.12, .2, -.36), kPole: sym(.14, -.4, .9), fDir: [NV(0, -1, -.2), NV(0, -1, -.2)], fUp: [V(0, 0, 1), V(0, 0, 1)], hc: B.at(0, .665, .012) }; },
         update(p, b, d, s){ const knot = s.hc.clone().addScaledVector(pul.clone().sub(s.hc).normalize(), .25); d.r.set(b.H[0], b.H[1], knot); d.cab.set(pul, knot); d.stk.set(cableLift(d, 0, pul.distanceTo(knot))); } };
     },
-    squat(){
+    squat(o){
+      if (o && o.smith){
+        // Smith machine squat: the bar rides a fixed vertical track and the feet sit a half step in front of it, so the
+        // torso stays upright and the bar never drifts forward or back
+        const bz = -.075;
+        return { cam: { az: 40, el: 14, d: 4.4, t: [0, .86, -.02] }, thumbP: .3, tempo: ['Stand up', 'Sit down'],
+          build(c){ c.smith(bz, 2.2); return { bar: c.bar('oly') }; },
+          pose(p){ const U = mixV(NV(0, 1, .45), NV(0, 1, .06), p).normalize(); const F = V(0, -U.z, U.y);
+            const P = V(0, mix(.54, .93, p), bz - (.493 * U.z - .102 * F.z)); const B = fr(P, U, F); const bar = B.at(0, .493, -.102);
+            return { P, U, F, hands: [bar.clone().addScaledVector(B.L, .42), bar.clone().addScaledVector(B.L, -.42)], ePole: [B.at(.55, .12, -.35), B.at(-.55, .12, -.35)], feet: sym(.18, .075, .13), kPole: sym(.36, .5, 1.0), fDir: [NV(.3, 0, 1), NV(-.3, 0, 1)], bar }; },
+          update(p, b, d, s){ d.bar.set(s.bar.clone().addScaledVector(b.L, .5), s.bar.clone().addScaledVector(b.L, -.5)); } };
+      }
       return { cam: { az: 40, el: 14, d: 4.4, t: [0, .86, -.08] }, thumbP: .3, tempo: ['Stand up', 'Sit down'],
         build(c){ for (const x of [.62, -.62]){ c.box([x, .95, -.48], [.07, 1.9, .07]); c.box([x, 1.32, -.42], [.06, .04, .14]); } return { bar: c.bar('oly') }; },
         pose(p){ const P = mixV(V(0, .54, -.22), V(0, .93, -.03), p); const U = mixV(NV(0, 1, .8), NV(0, 1, .08), p).normalize(); const F = V(0, -U.z, U.y); const B = fr(P, U, F); const bar = B.at(0, .493, -.102); return { P, U, F, hands: [bar.clone().addScaledVector(B.L, .42), bar.clone().addScaledVector(B.L, -.42)], ePole: [B.at(.55, .12, -.35), B.at(-.55, .12, -.35)], feet: sym(.18, .075, -.05), kPole: sym(.36, .5, 1.0), fDir: [NV(.3, 0, 1), NV(-.3, 0, 1)], bar }; },
@@ -3132,7 +3333,19 @@ const Viz = (() => {
         },
         update(p, b, d, s){ const m0 = mid(b.An[0], b.An[1]); const fd = s.fDir[0]; const cen = (calf ? m0.clone().addScaledVector(fd, .15).addScaledVector(up, .24) : m0.clone().addScaledVector(up, .07)).addScaledVector(dd, .095); d.plate.set(cen, V(1, 0, 0), up, dd); } };
     },
-    legcurl(){
+    legcurl(o){
+      if (o && o.v === 'cable'){
+        // standing cable leg curl: facing the column, hands on the frame, ankle strap to the low pulley in front. The knee
+        // stays pointing at the floor and the heel curls back toward the glute
+        const P = V(0, .96, 0), U = NV(0, 1, .1), F = NV(0, -.1, 1); const B = fr(P, U, F);
+        const K = B.at(.095, -.03, 0).add(V(0, -.44 * Math.cos(16 * D), .44 * Math.sin(16 * D))), pul = V(.095, .12, .74);
+        const shin = a => V(0, -Math.cos(a), -Math.sin(a)), toe = a => V(0, -Math.sin(a), Math.cos(a));
+        return { cam: { az: 80, el: 10, d: 4.3, t: [0, .8, .2] }, thumbP: .8, tempo: ['Curl', 'Lower'],
+          build(c){ const stk = c.stack(0, 1.0, 2.1); for (const x of [.45, -.45]) c.box([x, .57, .52], [.05, 1.14, .05]); c.box([0, 1.12, .52], [.95, .05, .05]); const pm = c.pulley(pul); return { stk, cab: c.cable(pm), cuff: c.dynRod(.05, M.pad) }; },
+          pose(p){ const a = mix(0, 100, p) * D; const an = K.clone().addScaledVector(shin(a), .43);
+            return { P, U, F, hands: [V(.24, 1.12, .5), V(-.24, 1.12, .5)], ePole: sym(.6, .9, .2), feet: [an, V(-.12, .075, .03)], kPole: [K.clone().add(V(.03, -.15, .7)), V(-.16, .55, 1.2)], fDir: [toe(a), V(0, 0, 1)], fUp: [shin(a).negate(), V(0, 1, 0)] }; },
+          update(p, b, d){ const i = b.An[0].x > b.An[1].x ? 0 : 1; const an = b.An[i]; d.cuff.set(an.clone().add(V(.055, .01, 0)), an.clone().add(V(-.055, .01, 0))); d.cab.set(pul, an); d.stk.set(cableLift(d, 0, pul.distanceTo(an))); } };
+      }
       const P = V(0, .83, .2), U = NV(0, .08, -1), F = NV(0, -1, -.08), K = sym(.095, .83, .67);
       const shin = a => V(0, Math.sin(a), Math.cos(a)), front = a => V(0, -Math.cos(a), Math.sin(a));
       return { cam: { az: 76, el: 20, d: 4.3, t: [0, .82, .2] }, thumbP: .75, tempo: ['Curl', 'Lower'],
@@ -3168,7 +3381,18 @@ const Viz = (() => {
         update(p, b, d2, s){ const c0 = s.B.at(0, .34, .21); d2.plate.set(c0.clone().addScaledVector(s.F, -.015), c0.clone().addScaledVector(s.F, .015)); d2.hub.set(c0.clone().addScaledVector(s.F, -.02), c0.clone().addScaledVector(s.F, .02)); } };
     },
     // seated leg extension: thighs pinned, shins swing up about the knee, roller on the front of the ankles
-    legext(){
+    legext(o){
+      if (o && o.v === 'cable'){
+        // cable leg extension: sitting at the end of the flat bench, facing away from the low pulley, ankle strap on.
+        // The cable runs back under the bench, so straightening the knee pulls it out; the other foot stays on the floor
+        const P = V(0, .612, -.05), U = NV(0, 1, -.05), F = NV(0, .05, 1), K = V(.095, .582, .394), pul = V(0, .12, -.98);
+        const shin = a => V(0, -Math.sin(a), Math.cos(a)), front = a => V(0, Math.cos(a), Math.sin(a));
+        return { cam: { az: 76, el: 12, d: 4.3, t: [0, .62, 0] }, thumbP: .75, tempo: ['Kick up', 'Lower'],
+          build(c){ c.box([0, .465, -.25], [.3, .08, 1.2], M.pad); for (const z of [.25, -.75]) for (const x of [.12, -.12]) c.box([x, .21, z], [.04, .42, .05]); const stk = c.stack(0, -1.2, 2.1); const pm = c.pulley(pul); return { stk, cab: c.cable(pm), cuff: c.dynRod(.05, M.pad) }; },
+          pose(p){ const a = mix(94, 6, p) * D, fd = front(a).multiplyScalar(Math.cos(12 * D)).addScaledVector(shin(a), Math.sin(12 * D)).normalize();
+            return { P, U, F, hands: [V(.2, .49, -.12), V(-.2, .49, -.12)], grip: V(0, 0, 1), ePole: sym(.5, .7, -.4), feet: [K.clone().addScaledVector(shin(a), .43), V(-.14, .075, .42)], kPole: [V(.12, 1.25, .5), V(-.14, 1.2, .6)], fDir: [fd, V(0, 0, 1)], fUp: [shin(a).negate(), V(0, 1, 0)] }; },
+          update(p, b, d){ const i = b.An[0].x > b.An[1].x ? 0 : 1; const an = b.An[i]; d.cuff.set(an.clone().add(V(.055, .01, 0)), an.clone().add(V(-.055, .01, 0))); d.cab.set(pul, an); d.stk.set(cableLift(d, 0, pul.distanceTo(an))); } };
+      }
       const P = V(0, .612, -.05), U = NV(0, 1, -.15), F = NV(0, .15, 1), B = fr(P, U, F); const K = sym(.095, .582, .394);
       const shin = a => V(0, -Math.sin(a), Math.cos(a)), front = a => V(0, Math.cos(a), Math.sin(a));
       return { cam: { az: 76, el: 12, d: 4.0, t: [0, .64, .3] }, thumbP: .7, tempo: ['Kick up', 'Lower'],
@@ -3752,26 +3976,26 @@ function missionsDoneThisWeek(date){
 // missions you marked "couldn't do it" this week: they count as not done and stop waiting for you
 function skippedThisWeek(date){ const sk = P().skips; const l = sk && sk[mondayOf(date || todayStr())]; return new Set(Array.isArray(l) ? l : []); }
 function closedThisWeek(date){ const c = missionsDoneThisWeek(date); for (const m of skippedThisWeek(date)) c.add(m); return c; }
-function todaySessions(){ const t = todayStr(); return ['A', 'B', 'C'].map(m => getSession(t, m)).filter(s => s && G.info[s.id] && !G.info[s.id].empty); }
+function todaySessions(){ const t = todayStr(); return ALL_M.map(m => getSession(t, m)).filter(s => s && G.info[s.id] && !G.info[s.id].empty); }
 function suggestMission(){
   const ts = todaySessions(); if (ts.length) return ts[0].m;
-  const sched = SCHEDULE[isoDow(todayStr())]; const done = closedThisWeek();
+  const sched = schedOf(todayStr())[isoDow(todayStr())]; const done = closedThisWeek();
   if (sched && !done.has(sched)) return sched;
-  for (const m of ['A', 'B', 'C']) if (!done.has(m)) return m;
+  for (const m of weekMissions(todayStr())) if (!done.has(m)) return m;
   return sched || 'A';
 }
 function nextMission(){
   const t = todayStr(); const dow = isoDow(t); const done = closedThisWeek(); const fin = missionsDoneThisWeek();
   const ts = todaySessions();
   if (ts.length){ const s = ts[ts.length - 1]; const i = G.info[s.id]; return { kind: i.complete ? 'done' : 'progress', m: s.m, s, i, next: upcoming(t, done) }; }
-  const sched = SCHEDULE[dow];
+  const sched = schedOf(t)[dow];
   if (sched && !done.has(sched)) return { kind: 'today', m: sched };
-  const pending = ['A', 'B', 'C'].filter(m => !done.has(m));
-  const overdue = pending.find(m => MISSION_BY_ID[m].dow < dow) || null;
-  return { kind: fin.size >= 3 ? 'weekdone' : 'rest', overdue, next: upcoming(t, done) };
+  const pending = weekMissions(t).filter(m => !done.has(m));
+  const overdue = pending.find(m => dowIn(m, t) < dow) || null;
+  return { kind: fin.size >= weekGoal(t) ? 'weekdone' : 'rest', overdue, next: upcoming(t, done) };
 }
 function upcoming(t, done){
-  for (let k = 1; k <= 8; k++){ const d = addDays(t, k); const m = SCHEDULE[isoDow(d)]; if (m && (mondayOf(d) !== mondayOf(t) || !done.has(m))) return { m, date: d }; }
+  for (let k = 1; k <= 8; k++){ const d = addDays(t, k); const m = schedOf(d)[isoDow(d)]; if (m && (mondayOf(d) !== mondayOf(t) || !done.has(m))) return { m, date: d }; }
   return null;
 }
 function focusChips(mm){ return mm.focus.map(([n, f]) => `<span class="chip${f ? ' focus' : ''}">${esc(n)}</span>`).join(''); }
@@ -4501,14 +4725,14 @@ function nextCardHTML(){
     return `<section class="card next">
       <p class="eyebrow">Rest day · ${dayName}</p>
       <h2 class="h2">Week complete</h2>
-      <p class="meta">All three missions are done. ${upLine(n.next)}.</p>
+      <p class="meta">All ${numWord(weekGoal(t))} missions are done. ${upLine(n.next)}.</p>
     </section>`;
   }
   return `<section class="card next">
     <p class="eyebrow">Rest day · ${dayName}</p>
     <h2 class="h2">Recover and grow</h2>
     <p class="meta">No training today. Rest days are when the muscle actually grows.</p>
-    ${n.overdue ? `<div class="notice gold mt14"><b>Mission ${n.overdue} is still open this week.</b> Today works to catch up. Keep the order A, B, C.</div><a class="btn btn-gold btn-block mt14" href="#train" data-act="go-train" data-m="${n.overdue}">Do Mission ${n.overdue} today</a><button class="btn btn-block mt10" data-act="skip-mission" data-m="${n.overdue}">Couldn’t do it, mark as not done</button>` : (n.next ? `<p class="meta">${upLine(n.next)}.</p>` : '')}
+    ${n.overdue ? `<div class="notice gold mt14"><b>Mission ${n.overdue} is still open this week.</b> Today works to catch up. Keep the order ${weekMissions(t).join(', ')}.</div><a class="btn btn-gold btn-block mt14" href="#train" data-act="go-train" data-m="${n.overdue}">Do Mission ${n.overdue} today</a><button class="btn btn-block mt10" data-act="skip-mission" data-m="${n.overdue}">Couldn’t do it, mark as not done</button>` : (n.next ? `<p class="meta">${upLine(n.next)}.</p>` : '')}
     ${skipLine()}
   </section>`;
 }
@@ -4520,8 +4744,8 @@ function weekStripHTML(){
   const t = todayStr(); const mon = mondayOf(t); const done = missionsDoneThisWeek(t); const skipped = skippedThisWeek(t);
   const cells = [];
   for (let k = 0; k < 7; k++){
-    const d = addDays(mon, k); const sched = SCHEDULE[k + 1];
-    const did = ['A', 'B', 'C'].filter(m => { const s = getSession(d, m); return s && G.info[s.id] && !G.info[s.id].empty; });
+    const d = addDays(mon, k); const sched = schedOf(mon)[k + 1];
+    const did = ALL_M.filter(m => { const s = getSession(d, m); return s && G.info[s.id] && !G.info[s.id].empty; });
     let cls = 'day', mark = '·', label;
     const fin = did.filter(m => G.info[`${d}-${m}`].complete);
     if (fin.length){ cls += ' done'; mark = did.join(''); label = `Mission ${did.join(' and ')} done`; }
@@ -4536,7 +4760,7 @@ function weekStripHTML(){
     if (d === t) cls += ' today';
     cells.push(`<li class="${cls}" aria-label="${DAY_NAMES[k]}: ${label}"><span class="dn">${DAY_SHORT[k].charAt(0)}</span><span class="dm">${mark}</span></li>`);
   }
-  return `<section><div class="sec-h"><h2 class="h3">This week</h2><span class="muted">${done.size} of 3 missions${G.streak ? ` · ${G.streak}-week streak` : ''}</span></div><ol class="days">${cells.join('')}</ol></section>`;
+  return `<section><div class="sec-h"><h2 class="h3">This week</h2><span class="muted">${done.size} of ${weekGoal(t)} missions${G.streak ? ` · ${G.streak}-week streak` : ''}</span></div><ol class="days">${cells.join('')}</ol></section>`;
 }
 
 /* ---------- strength forecast: cards, rows and the full sheet ---------- */
@@ -4573,7 +4797,8 @@ function mmLevel(d, p){ if (!d) return 0; const r = p > 0 ? d / p : 1; return r 
 function weekMuscleSets(t){
   const mon = mondayOf(t), ph = phaseOf(weekNum(t)); const done = {}, plan = {};
   for (const k of Object.keys(MUSCLES)){ done[k] = 0; plan[k] = 0; }
-  for (const mm of MISSIONS) for (const sl of mm.slots){ const m = EX[currentEx(sl.id, null)].m; plan[m] += plannedSets(sl, ph); }
+  const home = mon >= HOME_FROM;
+  for (const mm of home ? MISSIONS : V10_MISSIONS) for (const sl of mm.slots){ const m = EX[home ? currentEx(sl.id, null) : sl.ex].m; plan[m] += plannedSets(sl, ph); }
   for (const s of allSessions()){
     if (s.date < mon || s.date > t) continue;
     for (const sl of slotsOf(s)){ const rec = s.sets && s.sets[sl.id]; if (!rec) continue; const exId = EX[rec.ex] ? rec.ex : sl.ex; done[EX[exId].m] += doneSets(rec).length; }
@@ -4828,9 +5053,9 @@ function renderTrain(){
   const started = !!(info && !info.empty);
   let warn = '';
   if (others.length) warn = `<div class="notice warn"><b>You already trained today (Mission ${others.map(x => x.m).join(', ')}).</b> A second mission on the same day earns no XP. Your muscles grow on the days between.</div>`;
-  else if (wkCount >= 3 && !(info && info.earning)){
+  else if (wkCount >= weekGoal(t) && !(info && info.earning)){
     const up = upcoming(t, doneWk);
-    warn = `<div class="notice gold"><b>You’ve trained three times this week.</b> ${up ? `Mission ${up.m} is next, on ${DAY_NAMES[isoDow(up.date) - 1]}. ` : ''}Anything you log today is a bonus session: it counts toward records, not XP.</div>`;
+    warn = `<div class="notice gold"><b>You’ve trained ${numWord(weekGoal(t))} times this week.</b> ${up ? `Mission ${up.m} is next, on ${DAY_NAMES[isoDow(up.date) - 1]}. ` : ''}Anything you log today is a bonus session: it counts toward records, not XP.</div>`;
   }
   const sessXP = info && !info.empty ? info.xp : 0;
   // the first exercise with sets still to do is the one you're on
@@ -4855,7 +5080,7 @@ function renderTrain(){
     <p class="tleft" id="tLeft" aria-live="off">${tLeftHTML()}</p>
     ${started ? '' : `<div class="notice"><b>${PHASES[ph].n}.</b> ${esc(PHASES[ph].note)} ${esc(PHASES[ph].rir)}</div>
     <details class="warm"><summary><span>Warm-up, about 6 minutes</span><span class="muted">Not logged</span></summary><ol>
-      <li>5 minutes easy on the bike, rower or an incline walk.</li>
+      <li>5 minutes of easy cardio, like a brisk walk on the treadmill.</li>
       <li>First lift: 2–3 lighter ramp-up sets. About 50% × 8, 70% × 5, 85% × 2.</li>
       <li>Later, before the first exercise for a new muscle: one feeler set at about 60% × 5.</li>
       <li>Then your working sets. Log only those.</li>
@@ -4943,10 +5168,10 @@ function exCardHTML(sl, s, ph, isCur, canLater){
       ${complete ? `<button class="ex-count linkish" data-act="ex-tog" data-slot="${sl.id}" aria-expanded="true" aria-label="Fold ${esc(ex.n)} away">${Math.min(ds.length, p)}/${p}</button>` : `<span class="ex-count" aria-label="${Math.min(ds.length, p)} of ${p} sets done">${Math.min(ds.length, p)}/${p}</span>`}
     </div>
     <p class="ex-cue">${esc(ex.cue)}</p>
-    <div class="ex-meta"><span><b>${p} × ${sl.lo}–${sl.hi}</b> reps</span><span class="ex-meta-r"><button class="linkish" data-act="move" data-slot="${sl.id}" aria-label="Change where ${esc(ex.n)} is in the workout">Move</button>${canLater ? `<button class="linkish" data-act="later" data-slot="${sl.id}" aria-label="Do ${esc(ex.n)} later">Later</button>` : ''}${G.bests[exId] ? `<button class="linkish" data-act="lift-hist" data-ex="${exId}">History</button>` : ''}${PLATE_EX[exId] !== undefined ? `<button class="linkish" data-act="plates" data-slot="${sl.id}">Plates</button>` : ''}<button class="linkish" data-act="swap" data-slot="${sl.id}" aria-expanded="${state.swapOpen === sl.id ? 'true' : 'false'}">Swap</button></span></div>
-    ${state.swapOpen === sl.id ? `<div class="swaprow"><label for="sw-${sl.id}">${anyDone ? 'Sets are already logged today, so the swap applies from next session.' : 'Machine taken? Pick another option. Same XP.'}</label><select class="sel" id="sw-${sl.id}" data-swap="${sl.id}">${altList.map(a => `<option value="${a}"${a === exId ? ' selected' : ''}>${esc(EX[a].n)}</option>`).join('')}</select></div>` : ''}
+    <div class="ex-meta"><span><b>${p} × ${sl.lo}–${sl.hi}</b> reps</span><span class="ex-meta-r"><button class="linkish" data-act="move" data-slot="${sl.id}" aria-label="Change where ${esc(ex.n)} is in the workout">Move</button>${canLater ? `<button class="linkish" data-act="later" data-slot="${sl.id}" aria-label="Do ${esc(ex.n)} later">Later</button>` : ''}${G.bests[exId] ? `<button class="linkish" data-act="lift-hist" data-ex="${exId}">History</button>` : ''}${PLATE_EX[exId] !== undefined ? `<button class="linkish" data-act="plates" data-slot="${sl.id}">Plates</button>` : ''}${sl.alts.length ? `<button class="linkish" data-act="swap" data-slot="${sl.id}" aria-expanded="${state.swapOpen === sl.id ? 'true' : 'false'}">Swap</button>` : ''}</span></div>
+    ${state.swapOpen === sl.id ? `<div class="swaprow"><label for="sw-${sl.id}">${anyDone ? 'Sets are already logged today, so the swap applies from next session.' : 'Pick another variation. Same XP.'}</label><select class="sel" id="sw-${sl.id}" data-swap="${sl.id}">${altList.map(a => `<option value="${a}"${a === exId ? ' selected' : ''}>${esc(EX[a].n)}</option>`).join('')}</select></div>` : ''}
     <div class="ex-last${sug.up ? ' up' : ''}">${sug.last && !L ? esc(sug.last) + '. ' : ''}<b>${esc(sug.text)}</b></div>
-    ${(() => { const st = !complete && stuckInfo(exId); return st ? `<div class="ex-stuck"><b>Stuck for 3 sessions.</b> ${esc(st.text)}</div>` : ''; })()}
+    ${(() => { const st = !complete && stuckInfo(exId); return st ? `<div class="ex-stuck"><b>Stuck for 2 weeks or more.</b> ${esc(st.text)}</div>` : ''; })()}
     ${projLineHTML(exId, sl)}
     ${tech}
     <div class="sets">
@@ -5067,7 +5292,7 @@ function stageGain(sid){
 function showSummary(sid, celebrate, fromTrain){
   const s = allSessions().find(x => x.id === sid); if (!s) return;
   const i = G.info[s.id]; if (!i || i.empty) return;
-  const mm = MISSION_BY_ID[s.m];
+  const mm = missionOf(s);
   const gain = i.earning ? stageGain(sid) : null;
   const sa = gain ? stageOf(gain.after) : null, sb = gain ? stageOf(gain.before) : null;
   const carved = gain ? Math.round((gain.after - gain.before) * 1000) / 10 : 0;
@@ -5079,7 +5304,11 @@ function showSummary(sid, celebrate, fromTrain){
     if (i.mult > 1) rows.push([`Streak bonus · ${Math.round((i.mult - 1) * 10)} full week${i.mult > 1.15 ? 's' : ''} in a row`, `×${i.mult.toFixed(1)}`]);
     if (i.prXP) rows.push([`Personal records · ${i.prs.length}`, `+${i.prXP}`]);
   }
-  const next = i.ready.map(id => { const exId = currentEx(id, s); const ex = EX[exId]; const sug = ex.k === 'bw' ? 'add reps or a little weight' : `${fmtKg((G.bests[exId] || {}).w || 0)} → add ${fmtKg(ex.inc)} kg`; return `<li>${esc(ex.n)}<b>${esc(sug)}</b></li>`; });
+  const next = i.ready.map(id => { const exId = currentEx(id, s); const ex = EX[exId]; const sl = slotById(id, s);
+    let sug = ex.k === 'bw' ? 'add reps or a little weight' : `${fmtKg((G.bests[exId] || {}).w || 0)} → add ${fmtKg(ex.inc)} kg`;
+    if (ex.k !== 'bw' && onKit(exId) && sl){ const ds = doneSets(s.sets && s.sets[id]); const k = ds.length ? kitStep(exId, ds.map(x => ({ w: +x.w || 0, r: +x.r })), sl.lo) : null;
+      if (k) sug = k.nw == null ? 'top dumbbell: add reps' : k.up ? `${fmtKg(k.topW)} → ${fmtKg(k.nw)} kg` : `more reps first, then ${fmtKg(k.nw)} kg`; }
+    return `<li>${esc(ex.n)}<b>${esc(sug)}</b></li>`; });
   openSheet(`<p class="eyebrow">${prettyDate(s.date)} · Mission ${mm.id}, ${esc(mm.name)}</p>
     <h2 class="h2">${i.complete ? 'Mission complete' : 'Mission logged'}</h2>
     ${summaryStatsHTML(s)}
@@ -5087,7 +5316,7 @@ function showSummary(sid, celebrate, fromTrain){
     ${gain && carved > 0 ? `<div class="carve"><img src="${stageImg(sa.n)}" alt="" decoding="async"><div class="carve-t"><b>${esc(sa.name)}</b><span>${sa.n === sb.n ? `+${carved}% carved this session` : `New stage: ${esc(sa.name)}`}</span><div class="xpbar"><i data-to="${(sa.frac * 100).toFixed(1)}" style="width:${(sa.n === sb.n ? sb.frac * 100 : 0).toFixed(1)}%"></i></div><small>${sa.n < 10 ? `${Math.round(sa.frac * 100)}% of the way to ${esc(STAGES[sa.n].n)}` : 'The top stage'}</small></div></div>` : ''}
     ${rows.length ? `<ul class="sum-list">${rows.map(r => `<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join('')}</ul><div class="sum-total"><span>Total</span><span>+${fmt(i.xp)} XP</span></div>` : ''}
     ${i.prs.length ? `<div><h3 class="h3" style="font-size:16px;margin-bottom:4px;color:var(--accent-ink)">New records</h3><ul class="sum-list">${i.prs.map(pr => { const e = EX[pr.exId]; return `<li><span>${esc(e.n)}</span><b>${e.k === 'bw' ? '' : fmtKg(pr.w) + ' × '}${pr.r}</b></li>`; }).join('')}</ul></div>` : ''}
-    ${next.length ? `<div><h3 class="h3" style="font-size:16px;margin-bottom:4px">Next time, add weight</h3><ul class="sum-list">${next.join('')}</ul></div>` : ''}
+    ${next.length ? `<div><h3 class="h3" style="font-size:16px;margin-bottom:4px">Next time</h3><ul class="sum-list">${next.join('')}</ul></div>` : ''}
     <button class="btn btn-gold btn-block" data-act="close"${fromTrain ? ' data-then="today"' : ''}>Done</button>`);
   if (celebrate){ clearToasts(); sfx.level(); haptic.triple(); setTimeout(() => fx.burst(innerWidth / 2, innerHeight * 0.36, 50, 'gold'), 60); }
   setTimeout(() => { const bar = $('#sheet .carve .xpbar i'); if (bar) bar.style.width = bar.dataset.to + '%'; }, 450);
@@ -5153,6 +5382,15 @@ const SS_STD = {
   leg_curl: [25, 40, 59, 82, 107], seated_leg_curl: [34, 52, 76, 103, 134], leg_ext: [42, 65, 95, 130, 169], calf_raise: [40, 76, 126, 189, 260], lp_calf: [40, 76, 126, 189, 260]
 };
 const SS_REPS = { pullup: [1, 7, 14, 22, 31], dips: [3, 10, 20, 31, 43], back_ext: [3, 15, 30, 47, 66], hanging_leg_raise: [1, 8, 17, 29, 41], captains_chair: [1, 8, 17, 29, 41], decline_situp: [1, 14, 32, 53, 76] };
+// Home lifts borrow their gym twin's standards. Both cable columns read as 2:1 (two cables run down to a pulley on each
+// plate carriage), so the plates he logs are about twice what the muscle moves; one-leg and one-arm versions of a
+// two-limb standard count half. The Smith squat compares with the barbell squat, like the other Smith lifts.
+const CABLE_K = 2;
+for (const [h, g, k] of [['h_lateral', 'cable_lateral', 1], ['h_fly', 'cable_fly', 1], ['h_fly_up', 'cable_fly', 1], ['h_rope_pushdown', 'rope_pushdown', 1],
+  ['h_bar_pushdown', 'bar_pushdown', 1], ['h_pulldown', 'lat_pulldown', 1], ['h_close_pulldown', 'close_pulldown', 1], ['h_row', 'cable_row', 1],
+  ['h_face_pull', 'face_pull', 1], ['h_cable_curl', 'cable_curl', 1], ['h_rope_hammer', 'rope_hammer', 1], ['h_bayes_curl', 'cable_curl', .5],
+  ['h_crunch', 'cable_crunch', 1], ['h_leg_curl', 'leg_curl', .5], ['h_leg_ext', 'leg_ext', .5]]) SS_STD[h] = SS_STD[g].map(v => Math.round(v * k * CABLE_K));
+SS_STD.smith_squat = [...SS_STD.squat]; SS_STD.h_smith_bench = [...SS_STD.smith_bench]; SS_STD.h_incline_smith = [...SS_STD.incline_smith]; SS_STD.h_smith_cgbp = [...SS_STD.smith_cgbp];
 const SS_LV = ['Beginner', 'Novice', 'Intermediate', 'Advanced', 'Elite'];
 const ssLevel = sc => sc >= 100 ? 4 : sc >= 80 ? 3 : sc >= 60 ? 2 : sc >= 40 ? 1 : 0;
 // the five standards for one lift, as estimated 1-rep maxes at this bodyweight
@@ -5256,7 +5494,7 @@ function likeLifting(kg){
   const n = kg / it[0]; const c = n < 1.15 ? 1 : n < 3 ? Math.round(n * 10) / 10 : Math.round(n);
   return c === 1 ? `That’s like lifting <b>${it[1]}</b>.` : `That’s like lifting <b>${c} ${it[2]}</b>.`;
 }
-function prevSameMission(s){ let out = null; for (const x of allSessions()){ if (x.id === s.id) break; if (x.m === s.m && x.date < s.date && G.info[x.id] && !G.info[x.id].empty) out = x; } return out; }
+function prevSameMission(s){ let out = null; for (const x of allSessions()){ if (x.id === s.id) break; if (x.m === s.m && x.date < s.date && atHome(x) === atHome(s) && G.info[x.id] && !G.info[x.id].empty) out = x; } return out; }
 // only the things that went up since the last time you did this mission
 function liftGains(s, p){
   const tops = ses => { const m = {}; for (const sl of slotsOf(ses)){ const rec = ses.sets && ses.sets[sl.id]; const ds = doneSets(rec); if (!ds.length) continue; const exId = EX[rec.ex] ? rec.ex : sl.ex; const ex = EX[exId]; let t = null, reps = 0; for (const x of ds){ reps += +x.r; if (!t || metric(ex, x) > metric(ex, t)) t = x; } m[exId] = { t, reps, n: ds.length }; } return m; };
@@ -5418,17 +5656,17 @@ function openAllRecords(){
   openSheet(`<header class="stack" style="gap:6px"><p class="eyebrow">Every record</p><h2 class="h2" id="rt-title">${all.length} records</h2></header><div>${html}</div><button class="btn btn-block" data-act="close">Close</button>`, '', null, sh => sh.setAttribute('aria-labelledby', 'rt-title'));
 }
 
-/* consistency: missions completed out of the 3 planned each week */
+/* consistency: missions completed out of the ones planned each week (3 at the gym, 4 at home) */
 function consistencyHTML(){
   const t = todayStr(), thisMon = mondayOf(t), startMon = mondayOf(P().startDate || t);
   const per = {}; for (const s of allSessions()){ const i = G.info[s.id]; if (i && !i.empty && i.earning && i.complete){ const w = mondayOf(s.date); per[w] = (per[w] || 0) + 1; } }
-  const pct = n => { const ws = []; for (let k = 1; k <= n; k++){ const w = addDays(thisMon, -7 * k); if (w < startMon) break; ws.push(w); } if (!ws.length) return null; const done = ws.reduce((a, w) => a + Math.min(3, per[w] || 0), 0); return { p: Math.round(done / (ws.length * 3) * 100), done, of: ws.length * 3, weeks: ws.length }; };
+  const pct = n => { const ws = []; for (let k = 1; k <= n; k++){ const w = addDays(thisMon, -7 * k); if (w < startMon) break; ws.push(w); } if (!ws.length) return null; const of = ws.reduce((a, w) => a + weekGoal(w), 0); const done = ws.reduce((a, w) => a + Math.min(weekGoal(w), per[w] || 0), 0); return { p: Math.round(done / of * 100), done, of, weeks: ws.length }; };
   const a = pct(4), b = pct(12);
   if (!a && !(per[thisMon] > 0)) return '';
   const weeks = []; for (let k = 11; k >= 0; k--){ const w = addDays(thisMon, -7 * k); if (w < startMon) continue; weeks.push(w); }
-  const strip = weeks.map(w => { const n = Math.min(3, per[w] || 0); const cur = w === thisMon; return `<div class="cs-wk" title="${shortDate(w)}: ${n} of 3">${[0, 1, 2].map(k => `<i class="${k < n ? 'on' : cur ? 'cur' : ''}"></i>`).join('')}<span>${cur ? 'Now' : toDate(w).getDate()}</span></div>`; }).join('');
+  const strip = weeks.map(w => { const g = weekGoal(w), n = Math.min(g, per[w] || 0); const cur = w === thisMon; return `<div class="cs-wk" title="${shortDate(w)}: ${n} of ${g}">${Array.from({ length: g }, (_, k) => k).map(k => `<i class="${k < n ? 'on' : cur ? 'cur' : ''}"></i>`).join('')}<span>${cur ? 'Now' : toDate(w).getDate()}</span></div>`; }).join('');
   const tile = (lab, x) => `<div><span>${lab}</span><b>${x ? `${x.p}%` : '–'}</b><small>${x ? `${x.done} of ${x.of} missions${x.weeks < (lab.startsWith('Last 4') ? 4 : 12) ? `, ${x.weeks} wk so far` : ''}` : 'after your first full week'}</small></div>`;
-  return `<section class="card stack" style="gap:14px"><div class="sec-h" style="margin-bottom:0"><h2 class="h3">Consistency</h2><span class="muted">this week ${Math.min(3, per[thisMon] || 0)} of 3</span></div>
+  return `<section class="card stack" style="gap:14px"><div class="sec-h" style="margin-bottom:0"><h2 class="h3">Consistency</h2><span class="muted">this week ${Math.min(weekGoal(thisMon), per[thisMon] || 0)} of ${weekGoal(thisMon)}</span></div>
     <div class="cs-top">${tile('Last 4 weeks', a)}${tile('Last 12 weeks', b)}</div>
     <div class="cs-weeks" role="img" aria-label="Missions completed each week, last ${weeks.length} weeks">${strip}</div>
     <p class="fc-note">A mission counts once it’s complete (80% of its sets). This week isn’t in the % until it’s over.</p></section>`;
@@ -5459,7 +5697,8 @@ function muscleTrendHTML(){
   const first = mondayOf(live[0].date); const weeks = []; for (let k = 7; k >= 0; k--){ const w = addDays(thisMon, -7 * k); if (w >= first) weeks.push(w); }
   const done = {}; for (const w of weeks){ done[w] = {}; for (const m in MUSCLES) done[w][m] = 0; }
   for (const s of live){ const w = mondayOf(s.date); if (!done[w]) continue; for (const sl of slotsOf(s)){ const rec = s.sets && s.sets[sl.id]; const n = doneSets(rec).length; if (!n) continue; done[w][EX[EX[rec.ex] ? rec.ex : sl.ex].m] += n; } }
-  const planW = w => { const ph = phaseOf(weekNum(w)); const pl = {}; for (const m in MUSCLES) pl[m] = 0; for (const mm of MISSIONS) for (const sl of mm.slots) pl[EX[currentEx(sl.id, null)].m] += plannedSets(sl, ph); return pl; };
+  const pvW = {}; for (const s of live){ const w = mondayOf(s.date); pvW[w] = Math.max(pvW[w] || 0, planOf(s)); }
+  const planW = w => { const ph = phaseOf(weekNum(w)); const pl = {}; for (const m in MUSCLES) pl[m] = 0; const v = pvW[w] || (w >= HOME_FROM ? PLAN_V : 10); for (const mm of PLANS[v]) for (const sl of mm.slots) pl[EX[v === PLAN_V ? currentEx(sl.id, null) : sl.ex].m] += plannedSets(sl, ph); return pl; };
   const plans = {}; for (const w of weeks) plans[w] = planW(w);
   const full = weeks.filter(w => w !== thisMon); const behind = [];
   let rows = `<span></span>${weeks.map(w => `<span class="mt-h">${w === thisMon ? 'Now' : toDate(w).getDate()}</span>`).join('')}<span></span>`;
@@ -5575,16 +5814,22 @@ function liftSessions(exId){
 }
 // Stuck: the 3 most recent sessions never beat the one before them (a rep or more, or any added weight), same rep range, within the last 4 weeks
 function stuckInfo(exId){
-  const h = liftSessions(exId); if (h.length < 4) return null;
-  const last = h.slice(-4); const base = last[0], recent = last.slice(1);
-  if (last.some(x => x.hi !== last[3].hi)) return null;
-  if (daysBetween(last[3].date, todayStr()) > 28) return null;
+  const h0 = liftSessions(exId); if (h0.length < 4) return null;
+  // home sessions are compared with home sessions, gym with gym. The base is the latest session at least 2 weeks before
+  // the last one, with 3 or more sessions after it, so a lift trained 4 times a week isn't called stuck after one week
+  const end = h0[h0.length - 1]; const h = h0.filter(x => (x.date >= HOME_FROM) === (end.date >= HOME_FROM));
+  let bi = -1; for (let k = h.length - 1; k >= 0; k--) if (daysBetween(h[k].date, end.date) >= 14){ bi = k; break; }
+  if (bi < 0 || h.length - 1 - bi < 3) return null;
+  const base = h[bi], recent = h.slice(bi + 1);
+  if (recent.some(x => x.hi !== end.hi) || base.hi !== end.hi) return null;
+  if (daysBetween(end.date, todayStr()) > 28) return null;
   if (recent.some(x => x.best > base.best * 1.01 || x.topW > base.topW)) return null;
-  const ex = EX[exId]; const st = ex.inc || 2.5; const w = last[3].topW;
+  const ex = EX[exId]; const st = ex.inc || 2.5; const w = end.topW;
   const slot = MISSIONS.flatMap(m => m.slots).find(sl => sl.ex === exId || sl.alts.includes(exId));
   const alt = slot ? [slot.ex, ...slot.alts].find(a => a !== exId && EX[a]) : null;
-  const drop = ex.k === 'bw' || !(w > 0) ? null : Math.max(st, Math.round(w * 0.9 / st) * st);
-  const fix = drop ? `Next time, drop to ${fmtKg(drop)} kg (about 10% lighter), do every rep clean, then build back up over 2–3 sessions.`
+  let drop = ex.k === 'bw' || !(w > 0) ? null : Math.max(st, Math.round(w * 0.9 / st) * st);
+  if (drop != null && onKit(exId)){ const d = kitDown(exId, w * 0.9); drop = d < w && d > 0 ? d : (KIT_DB.has(exId) ? (HOME_DBS.filter(x => x < w).pop() || null) : (w - st > 0 ? w - st : null)); if (drop != null && drop < w * .85) drop = null; }
+  const fix = drop ? `Next time, drop to ${fmtKg(drop)} kg (about ${Math.max(5, Math.round((1 - drop / w) * 20) * 5)}% lighter), do every rep clean, then build back up over 2–3 sessions.`
     : `Slow every rep to 3 seconds down and aim for one more rep each session.`;
   return { exId, ex, drop, alt, since: base.date, text: `${fix}${alt ? ` Still stuck after that? Swap to ${EX[alt].n}.` : ''} Sleep and protein matter here too.` };
 }
@@ -5607,13 +5852,13 @@ function pushNextWeek(mon){
 function stuckCardHTML(){
   const xs = stuckLifts(); if (!xs.length) return '';
   return `<section class="card stuck-card"><div class="sec-h" style="margin-bottom:6px"><h2 class="h3">Stuck lift${xs.length > 1 ? 's' : ''}</h2><span class="tag">${xs.length}</span></div>
-    <p class="lede" style="font-size:15px">No progress in the last 3 sessions. Here’s how to get ${xs.length > 1 ? 'them' : 'it'} moving.</p>
+    <p class="lede" style="font-size:15px">No progress in 2 weeks or more. Here’s how to get ${xs.length > 1 ? 'them' : 'it'} moving.</p>
     <ul class="stuck-list">${xs.slice(0, 4).map(x => `<li><b>${esc(x.ex.n)}</b><span>${esc(x.text)}</span></li>`).join('')}</ul></section>`;
 }
 function recapHTML(mon, label, nav){
   const r = weekRecap(mon); if (!r.n) return nav ? `<section class="card recap" id="wrCard"><div class="wr-top"><div><p class="eyebrow">${esc(label)} · Week ${weekNum(mon)}, ${shortDate(mon)}–${shortDate(addDays(mon, 6))}</p><h2 class="h2" style="margin-top:6px">No training logged.</h2></div><div class="wr-nav"><button data-act="wr-week" data-d="-1" aria-label="Week before">${I.up}</button><button data-act="wr-week" data-d="1" aria-label="Week after"${mon >= mondayOf(todayStr()) ? ' disabled' : ''}>${I.down}</button></div></div></section>` : '';
   const partial = addDays(mon, 6) > todayStr() && isoDow(todayStr()) !== 7;
-  const head = r.missions >= 3 ? 'Full week. Every mission done.' : r.missions === 2 ? 'Two of three missions.' : r.missions === 1 ? 'One mission in.' : `${r.n} session${r.n > 1 ? 's' : ''}, none finished yet.`;
+  const goal = weekGoal(mon); const head = r.missions >= goal ? 'Full week. Every mission done.' : r.missions > 1 ? `${capFirst(numWord(r.missions))} of ${numWord(goal)} missions.` : r.missions === 1 ? 'One mission in.' : `${r.n} session${r.n > 1 ? 's' : ''}, none finished yet.`;
   const delta = (now, was, unit) => { if (!r.hadPrev) return '<small>first tracked week</small>'; if (partial) return `<small>last week ${unit(was)}</small>`; const d = now - was; return d === 0 ? '<small>same as last week</small>' : `<small class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲ +' : '▼ '}${unit(Math.abs(d))} vs last week</small>`; };
   const tons = v => v >= 1000 ? `${(v / 1000).toFixed(1)} t` : `${fmt(Math.round(v))} kg`;
   const prs = r.prs.slice(-3).reverse().map(p => { const e = EX[p.exId]; return `<li><span>${esc(e.n)}</span><b>${e.k === 'bw' ? `${p.r} reps` : `${fmtKg(p.w)} × ${p.r}`}</b></li>`; }).join('');
@@ -5624,7 +5869,7 @@ function recapHTML(mon, label, nav){
   const navHTML = nav ? `<div class="wr-nav"><button data-act="wr-week" data-d="-1" aria-label="Week before">${I.up}</button><button data-act="wr-week" data-d="1" aria-label="Week after"${mon >= mondayOf(todayStr()) ? ' disabled' : ''}>${I.down}</button></div>` : '';
   return `<section class="card recap" id="${nav ? 'wrCard' : ''}"><div class="wr-top"><div><p class="eyebrow">${esc(label)} · Week ${weekNum(mon)}, ${shortDate(mon)}–${shortDate(addDays(mon, 6))}</p><h2 class="h2" style="margin-top:6px">${head}</h2></div>${navHTML}</div>
     <div class="wr-stats">
-      <div><span>Missions</span><b>${r.missions}/3</b></div>
+      <div><span>Missions</span><b>${r.missions}/${weekGoal(mon)}</b></div>
       <div><span>Sets</span><b>${r.sets}</b>${delta(r.sets, r.prevSets, v => v)}</div>
       <div><span>XP earned</span><b>+${fmt(r.xp)}</b></div>
       <div><span>Lifted</span><b>${tons(r.vol)}</b>${delta(Math.round(r.vol), Math.round(r.prevVol), tons)}</div>
@@ -5633,7 +5878,7 @@ function recapHTML(mon, label, nav){
     ${g ? `<p class="wr-grew">Grew most: <b>${esc(MUSCLES[g[0]].n)}</b>, ${g[1]} sets${g2 ? `. Then ${esc(MUSCLES[g2[0]].n)}, ${g2[1]}.` : '.'}</p>` : ''}
     ${r.grew.length ? `<div><div class="wr-h">Sets per muscle</div><div class="wr-mus">${r.grew.map(([k, n]) => `<span class="${MUSCLES[k] && MUSCLES[k].f ? 'f' : ''}">${esc(MUSCLES[k] ? MUSCLES[k].n : k)} <b>${n}</b></span>`).join('')}</div></div>` : ''}
     ${push.length ? `<div><div class="wr-h">Push next week</div><ul class="wr-prs">${push.map(x => `<li><span>${esc(x.ex.n)}</span><b>${fmtKg(x.w)} kg</b></li>`).join('')}</ul></div>` : ''}
-    ${stuck.length ? `<div><div class="wr-h">Stuck: no progress in 3 sessions</div><ul class="wr-stuck">${stuck.slice(0, 3).map(x => `<li><b>${esc(x.ex.n)}</b> ${esc(x.drop ? `Drop to ${fmtKg(x.drop)} kg and build back up.` : 'Slow the reps down, one more rep each time.')}</li>`).join('')}</ul></div>` : ''}
+    ${stuck.length ? `<div><div class="wr-h">Stuck: no progress in 2+ weeks</div><ul class="wr-stuck">${stuck.slice(0, 3).map(x => `<li><b>${esc(x.ex.n)}</b> ${esc(x.drop ? `Drop to ${fmtKg(x.drop)} kg and build back up.` : 'Slow the reps down, one more rep each time.')}</li>`).join('')}</ul></div>` : ''}
   </section>`;
 }
 // Sunday shows this week; Monday looks back at last week
@@ -5669,20 +5914,21 @@ function hmDay(a){
   const d = a.dataset.d; const list = allSessions().filter(s => s.date === d && G.info[s.id] && !G.info[s.id].empty);
   document.querySelectorAll('.hm-svg .hm-sel').forEach(x => x.classList.remove('hm-sel')); a.classList.add('hm-sel');
   const info = $('#hm-info'); if (!info) return;
-  info.innerHTML = list.length ? `<b>${prettyDate(d)}</b> · ${list.map(s => `Mission ${s.m} (${esc(MISSION_BY_ID[s.m].short)}), ${G.info[s.id].done}/${G.info[s.id].planned} sets`).join(' · ')}` : `<b>${prettyDate(d)}</b> · Rest day`;
+  info.innerHTML = list.length ? `<b>${prettyDate(d)}</b> · ${list.map(s => `Mission ${s.m} (${esc(missionOf(s).short)}), ${G.info[s.id].done}/${G.info[s.id].planned} sets`).join(' · ')}` : `<b>${prettyDate(d)}</b> · Rest day`;
 }
 
 /* plate calculator: barbell lifts count the bar in the logged weight; plate-loaded machines count plates only */
 const PLATE_EX = { bench: 20, incline_bb: 20, bb_row: 20, bb_curl: 20, squat: 20, rdl: 20, ez_curl: 10, skullcrusher: 10,
-  hack_squat: 0, leg_press: 0, lp_calf: 0, smith_bench: 0, incline_smith: 0, smith_ohp: 0, smith_rdl: 0, incline_machine: 0, smith_cgbp: 0, machine_dip: 0 };
-const PLATES = [25, 20, 15, 10, 5, 2.5, 1.25];
-const PLATE_LOOK = { 25: ['#E2231A', 108, 15], 20: ['#1C55C4', 108, 13], 15: ['#F5C400', 96, 12], 10: ['#129C48', 82, 10], 5: ['#F9F9F7', 62, 8], 2.5: ['#0D0D0D', 50, 6], 1.25: ['#9C9C97', 40, 5] };
+  hack_squat: 0, leg_press: 0, lp_calf: 0, smith_bench: 0, incline_smith: 0, smith_ohp: 0, smith_rdl: 0, incline_machine: 0, smith_cgbp: 0, machine_dip: 0, smith_squat: 0, h_smith_bench: 0, h_incline_smith: 0, h_smith_cgbp: 0 };
+// the plates he owns: Viking bumpers of 20, 10 and 5 kg, plus any small plates ticked in Settings
+const platesOwned = () => [...HOME_PLATES, ...kitSmall()];
+const PLATE_LOOK = { 25: ['#E2231A', 108, 15], 20: ['#1F1F1E', 108, 13], 15: ['#F5C400', 96, 12], 10: ['#1F1F1E', 100, 9], 5: ['#1F1F1E', 76, 7], 2.5: ['#3A3A38', 54, 6], 1.25: ['#5C5C58', 42, 5] };
 const BAR_OPTS = [[20, '20 kg', 'bar'], [15, '15 kg', 'bar'], [10, '10 kg', 'EZ bar'], [0, 'Plates', 'only']];
 function barFor(exId){ const b = (P().bars || {})[exId]; return BAR_OPTS.some(o => o[0] === b) ? b : PLATE_EX[exId]; }
 function platesFor(total, bar){
   let side = Math.round((total - bar) / 2 * 4); const out = [];
   if (side < 0) return { out, left: side / 4 };
-  for (const pl of PLATES){ const u = pl * 4; while (side >= u){ out.push(pl); side -= u; } }
+  for (const pl of platesOwned()){ const u = pl * 4; while (side >= u){ out.push(pl); side -= u; } }
   return { out, left: side / 4 };
 }
 function plateSVG(out, bar){
@@ -5691,7 +5937,7 @@ function plateSVG(out, bar){
   let g = `<rect x="4" y="${cy - 3.5}" width="${W - 8}" height="7" rx="3.5" fill="#B9B9B4"/>`;
   if (bar > 0) g += `<rect x="${inner - 8}" y="${cy - 11}" width="8" height="22" rx="2" fill="#686864"/><rect x="${W - inner}" y="${cy - 11}" width="8" height="22" rx="2" fill="#686864"/>`;
   let xr = W - inner + 9, xl = inner - 9;
-  for (const p of out){ const [c, h, w0] = PLATE_LOOK[p]; const w = w0 * k; const st = p === 5 ? ' stroke="#9C9C97" stroke-width="1.2"' : '';
+  for (const p of out){ const [c, h, w0] = PLATE_LOOK[p]; const w = w0 * k; const st = ' stroke="#8A8A86" stroke-width="1"';
     g += `<rect x="${xr.toFixed(1)}" y="${cy - h / 2}" width="${w.toFixed(1)}" height="${h}" rx="2.5" fill="${c}"${st}/><rect x="${(xl - w).toFixed(1)}" y="${cy - h / 2}" width="${w.toFixed(1)}" height="${h}" rx="2.5" fill="${c}"${st}/>`;
     xr += w + 1.5; xl -= w + 1.5; }
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
@@ -5789,7 +6035,7 @@ function renderPlan(){
       <ul class="plan-ex mt14">${mm.slots.map(sl => { const exId = currentEx(sl.id, null); const ex = EX[exId]; const alts = [sl.ex, ...sl.alts]; return `<li>
           ${previewHTML(exId, sl.id, 'plan')}
           <div class="px-body">
-            <div class="ex-k"><span class="ex-n">${sl.id}</span>${sl.pair ? `<span>Pair with ${sl.pair}</span>` : ''}<button class="linkish px-sw" data-act="pswap" data-slot="${sl.id}" aria-expanded="${state.planSwap === sl.id ? 'true' : 'false'}" aria-label="Swap ${esc(ex.n)}">Swap</button></div>
+            <div class="ex-k"><span class="ex-n">${sl.id}</span>${sl.pair ? `<span>Pair with ${sl.pair}</span>` : ''}${sl.alts.length ? `<button class="linkish px-sw" data-act="pswap" data-slot="${sl.id}" aria-expanded="${state.planSwap === sl.id ? 'true' : 'false'}" aria-label="Swap ${esc(ex.n)}">Swap</button>` : ''}</div>
             <div class="px-name">${esc(ex.n)}</div>
             <div class="px-sr"><b>${plannedSets(sl, ph)} × ${sl.lo}–${sl.hi}</b> reps</div>
             ${state.planSwap === sl.id ? `<div class="px-swap"><label class="muted" for="psw-${sl.id}">Use from now on</label><select class="sel" id="psw-${sl.id}" data-swap="${sl.id}">${alts.map(a => `<option value="${a}"${a === exId ? ' selected' : ''}>${esc(EX[a].n)}</option>`).join('')}</select></div>` : ''}
@@ -5797,7 +6043,7 @@ function renderPlan(){
         </li>`; }).join('')}</ul>
     </section>`).join('');
   el.innerHTML = `
-    <header><h1 class="h1">Program</h1><p class="lede">Three missions a week, built around what makes a physique look aesthetic: wide shoulders, a full upper chest and big arms. Rest is 3 minutes between every set. Tap any exercise to watch it in 3D.</p></header>
+    <header><h1 class="h1">Program</h1><p class="lede">Four missions a week in your home gym, built around what makes a physique look aesthetic: wide shoulders, a full upper chest and big arms. Rest is 3 minutes between every set. Tap any exercise to watch it in 3D.</p></header>
     <section class="card">
       <div class="sec-h"><h2 class="h3">Season ${span.season}</h2><span class="muted">Week ${wk} of ${span.start + span.len - 1}</span></div>
       <div class="timeline" style="grid-template-columns:repeat(${span.len},minmax(0,1fr))">${cells.join('')}</div>
@@ -5807,27 +6053,30 @@ function renderPlan(){
     <section class="card"><div class="sec-h"><h2 class="h3">Your week</h2></div><ul class="sched">${sched}</ul></section>
     ${missionsHTML}
     <details class="acc"><summary>How to train</summary><div class="acc-b prose">
-      <p><b>Effort.</b> With 2 sets per exercise, every set has to count. Reps in reserve means how many more clean reps you could have done. In Build weeks the first set ends 1 rep short and the last set goes to failure, except barbell presses and the hack squat, which stop 1 short. Your phase tells you how close to go.</p>
-      <p><b>Progression.</b> Every exercise has a rep range: 6–8 on most; 10–15 on lateral raises, the rear-delt fly and abs, where a lighter weight keeps the form strict. Keep the same weight until you hit the top of the range on every set, then add the smallest step: 2.5 kg on most lifts, 5 kg on hack squats and the leg press, the next dumbbell for curls. The Train tab does this math for you.</p>
+      <p><b>Effort.</b> With 2 sets per exercise, every set has to count. Reps in reserve means how many more clean reps you could have done. In Build weeks the first set ends 1 rep short and the last set goes to failure, except Smith presses and Smith squats, which stop 1 short because you train alone. Set the safety stops just under your lowest point. Your phase tells you how close to go.</p>
+      <p><b>Progression.</b> Every exercise has a rep range: 6–8 on most; 10–15 on lateral raises, face pulls and abs, where a lighter weight keeps the form strict. Keep the same weight until you hit the top of the range on every set, then take the smallest step your kit allows: ${fmtKg(2 * kitStepPlate())} kg on the Smith bar, ${fmtKg(kitStepPlate())} kg on a cable, the next dumbbell for curls. When that step is too big to land inside the range, keep the weight and add reps until it will. The Train tab does this math for you.</p>
+      <p><b>Your plates.</b> ${kitStepPlate() > 1.25 ? `Your smallest plate is ${fmtKg(kitStepPlate())} kg, so steps are big for lateral raises, flies and curls. A pair of 2.5 kg and a pair of 1.25 kg plates fixes that; tick them in Settings when you have them.` : 'Your 1.25 kg plates keep every step small. Log what you load.'}</p>
+      <p><b>Cables.</b> Log the plates on the carriage, not what it feels like; the carriage itself isn’t counted. On flies, log one side. One-arm and one-leg exercises: both sides make one set.</p>
       <p><b>Warm-up.</b> 5 minutes of easy cardio, 2–3 ramp-up sets on the first lift, then one lighter feeler set before the first exercise for each new muscle.</p>
       <p><b>Form.</b> About 2 seconds down, full range, no bouncing. If form breaks, the set is over. Watch the 3D demo before any new exercise.</p>
       <p><b>Rest.</b> 3 minutes between every set, paired exercises included. The timer starts when you log a set.</p>
-      <p><b>Missed a day.</b> Do the next mission on your next free day and keep the order A, B, C. Never two missions on one day. A 4th session in a week earns no XP.</p>
+      <p><b>Missed a day.</b> Do the next mission on your next free day and keep the order A, B, C, D. Never two missions on one day. A 5th session in a week earns no XP.</p>
       <p><b>Pain.</b> Sharp pain or pain in a joint means stop and swap the exercise. Muscle burn and next-day soreness are normal.</p>
     </div></details>
     <details class="acc"${G.level >= 5 ? ' open' : ''}><summary><span>Skill tree</span><span class="muted" style="font-size:14px;font-weight:500;margin-left:auto">Level ${G.level}</span></summary><div class="acc-b">
       ${SKILLS.map(x => `<div class="skill${G.level >= x.lv ? ' on' : ''}"><span class="sk-lv">${x.lv}</span><div><div class="sk-n">${esc(x.n)}${G.level >= x.lv ? '' : ` · unlocks at level ${x.lv}`}</div><div class="sk-d">${esc(x.d)}</div></div></div>`).join('')}
     </div></details>
     <details class="acc"><summary>Why this plan works for the look</summary><div class="acc-b prose"><ul>
-      <li><b>About 45 minutes.</b> 6 exercises a day, 2 sets each, 3 minutes between sets. A short session you finish with energy left beats a long one where you skip the end.</li>
-      <li><b>Side delts, every session.</b> Shoulder width is the top of the V and the biggest upgrade in a T-shirt. Your scan showed front delts ahead of side delts, so one lateral raise runs every day at 10–15 strict reps (6 sets a week). Bench and incline already work your front delts hard, so there’s no shoulder press.</li>
-      <li><b>Upper chest, 2× a week.</b> Your lower chest line is already there; the top is flat. Incline pressing opens Monday and Saturday while you’re fresh, and you bench on Monday and Thursday.</li>
-      <li><b>Arms, 8 sets a week.</b> A curl and a pushdown, back to back, on Monday and Thursday: 4 sets each for biceps and triceps.</li>
-      <li><b>Lats, 3× a week, 6 sets.</b> Your 8 Nov video: the V comes from your delts alone, and under your arms you’re no wider than your hips. Lat width is the missing half of the V, and it makes your waist look smaller.</li>
-      <li><b>Abs, Thursday.</b> Cable crunches at 10–15 reps build thicker abs that show more clearly as you lean out.</li>
+      <li><b>Four days at home, about 45 minutes each.</b> 6 exercises a day, 2 sets each, 3 minutes between sets. The 4th day puts back what the shorter sessions cut, without making any session longer.</li>
+      <li><b>Side delts, every session.</b> Shoulder width is the top of the V and the biggest upgrade in a T-shirt. Your scan showed front delts ahead of side delts, so a cable lateral raise runs every day at 10–15 strict reps (8 sets a week). The Smith presses already work your front delts hard, so there’s no shoulder press.</li>
+      <li><b>Rear delts are back.</b> Face pulls on Tuesday and Saturday, 4 sets a week, round the shoulder out from the side and behind.</li>
+      <li><b>Chest, 10 sets.</b> Your lower chest line is already there; the top is flat. The incline Smith press opens Monday while you’re fresh, a low-to-high fly hits the upper chest on Thursday, and you bench on Monday and Thursday.</li>
+      <li><b>Arms, 10 sets.</b> Curls on Monday, Tuesday and Thursday, pushdowns on Monday and Thursday. Each curl and pushdown pair runs on the two cable columns, so you just switch sides. Your dumbbells jump 5 kg at a time, a big step for a curl, so they’re swaps.</li>
+      <li><b>Lats, 3× a week, 8 sets.</b> Your 8 Nov video: the V comes from your delts alone, and under your arms you’re no wider than your hips. Lat width is the missing half of the V, and it makes your waist look smaller.</li>
+      <li><b>Abs, Tuesday.</b> Cable crunches at 10–15 reps build thicker abs that show more clearly as you lean out.</li>
       <li><b>Two hard sets.</b> Each exercise gets 2 sets taken close to failure, so every set counts and none are done tired.</li>
-      <li><b>Legs, Saturday.</b> Leg press, leg extension and seated leg curl, 6 sets, plus an incline press and a lat pulldown. Keeps you in proportion.</li>
-      <li><b>Three days, not six.</b> You noticed it yourself: you grow more with more rest. Training creates the signal, recovery builds the muscle.</li>
+      <li><b>Legs, Saturday.</b> Smith squat, cable leg curl and cable leg extension, 6 sets: the same three jobs as the leg press, leg curl and leg extension at the gym. Keeps you in proportion.</li>
+      <li><b>Monday pushes, Tuesday pulls.</b> The two days in a row train different muscles, and Wednesday and Friday are rest before Thursday and Saturday. You grow on the days between.</li>
     </ul></div></details>
     <details class="acc"><summary>Your goal photo vs. the timeline</summary><div class="acc-b"><div class="prose">
       <p>The look in your goal photo is a lot of muscle on a very lean frame, plus a pump, overhead light and a low camera angle. Lighting alone can carve abs that look flat in daylight.</p>
@@ -5890,7 +6139,7 @@ function renderProgress(){
     </section>
     ${scanCardHTML(cis)}`;
   } else if (tab === 'lifts'){
-    const recIds = []; [...MISSIONS, ...V5_MISSIONS, ...V4_MISSIONS, ...V3_MISSIONS, ...V2_MISSIONS, ...LEGACY_MISSIONS].forEach(mm => mm.slots.forEach(sl => [sl.ex, ...sl.alts].forEach(a => { if (G.bests[a] && !recIds.includes(a)) recIds.push(a); })));
+    const recIds = []; Object.keys(PLANS).map(Number).sort((a, b) => b - a).flatMap(v => PLANS[v]).forEach(mm => mm.slots.forEach(sl => [sl.ex, ...sl.alts].forEach(a => { if (G.bests[a] && !recIds.includes(a)) recIds.push(a); }))); for (const id of Object.keys(G.bests)) if (EX[id] && !recIds.includes(id)) recIds.push(id);
     const records = recIds.map(id => { const b = G.bests[id]; const e = EX[id]; return `<li><button class="rc-row" data-act="lift-hist" data-ex="${id}" aria-label="${esc(e.n)} history"><span class="rc-n">${esc(e.n)}<small>${shortDate(b.date)}${e.k === 'bw' ? '' : ` · est. max ${fmtKg(Math.round(b.e * 2) / 2)} kg`}</small></span><b class="rc-v">${e.k === 'bw' ? `${b.r} reps${b.w ? ` +${fmtKg(b.w)}` : ''}` : `${fmtKg(b.w)} × ${b.r}`}</b></button></li>`; }).join('');
     const fcl = fcListHTML();
     body = `
@@ -5956,7 +6205,7 @@ function scanCardHTML(cis){
     </section>`;
 }
 function historyItem(s){
-  const i = G.info[s.id]; const mm = MISSION_BY_ID[s.m];
+  const i = G.info[s.id]; const mm = missionOf(s);
   const lines = slotsOf(s).map(sl => { const rec = s.sets && s.sets[sl.id]; const ds = doneSets(rec); if (!ds.length) return ''; const e = EX[EX[rec.ex] ? rec.ex : sl.ex]; return `<div><b>${esc(e.n)}</b> · ${ds.map(x => e.k === 'bw' ? `${x.r}${+x.w ? ` (+${fmtKg(x.w)})` : ''}` : `${fmtKg(x.w)}×${x.r}`).join(', ')}</div>`; }).join('');
   return `<li><details><summary><span class="h-t">${prettyDate(s.date)} · Mission ${s.m}<small>${i.done}/${i.planned} sets${sessDurMin(s) ? ` · ${sessDurMin(s)} min` : ''}${i.prs.length ? ` · ${i.prs.length} PR${i.prs.length > 1 ? 's' : ''}` : ''}${i.earning ? '' : ' · bonus, no XP'}</small></span><span class="h-xp">+${fmt(i.xp)}</span></summary>
     <div class="h-body">${lines}<div class="btn-row mt6"><button class="btn btn-sm" data-act="summary" data-sid="${s.id}">Summary</button><button class="btn btn-sm btn-danger" data-act="del-session" data-sid="${s.id}">Delete</button></div></div></details></li>`;
@@ -6054,23 +6303,23 @@ function mdLite(t){
 function oracleContext(){
   const t = todayStr(); const wk = weekNum(t); const ph = phaseOf(wk); const from = addDays(t, -28);
   const ss = allSessions().filter(s => s.date >= from && G.info[s.id] && !G.info[s.id].empty);
-  const lines = ss.map(s => { const mm = MISSION_BY_ID[s.m]; const parts = slotsOf(s).map(sl => { const rec = s.sets && s.sets[sl.id]; const ds = doneSets(rec); if (!ds.length) return null; return `${EX[EX[rec.ex] ? rec.ex : sl.ex].n} ${ds.map(x => `${fmtKg(+x.w || 0)}x${x.r}`).join(' ')} (target ${sl.lo}-${sl.hi})`; }).filter(Boolean); return `${s.date} Mission ${s.m}: ${parts.join('; ')}`; });
+  const lines = ss.map(s => { const mm = missionOf(s); const parts = slotsOf(s).map(sl => { const rec = s.sets && s.sets[sl.id]; const ds = doneSets(rec); if (!ds.length) return null; return `${EX[EX[rec.ex] ? rec.ex : sl.ex].n} ${ds.map(x => `${fmtKg(+x.w || 0)}x${x.r}`).join(' ')} (target ${sl.lo}-${sl.hi})`; }).filter(Boolean); return `${s.date} Mission ${s.m}: ${parts.join('; ')}`; });
   const recs = Object.entries(G.bests).map(([id, b]) => `${EX[id].n} ${fmtKg(b.w)}x${b.r}`).join('; ');
   const ci = allCheckins().slice(-8).map(c => `${c.date}: ${[c.weight && c.weight + ' kg', c.waist && 'waist ' + c.waist + ' cm', c.shoulders && 'shoulders ' + c.shoulders + ' cm'].filter(Boolean).join(', ')}`).join('\n');
   const program = MISSIONS.map(mm => `Mission ${mm.id} (${mm.day}): ` + mm.slots.map(sl => `${EX[currentEx(sl.id, null)].n} ${plannedSets(sl, ph)}x${sl.lo}-${sl.hi}`).join(', ')).join('\n');
-  return `LIFTER: lifting for under 6 months when the program started. Trains 3 days a week (Mon, Thu, Sat) because he grows better with more rest. Uses machines, cables and barbells; dumbbells only for biceps. Goal: aesthetic physique, priority on shoulders, chest and biceps. His rules: 2 sets per exercise, 3 minutes of rest between every set, 6-8 reps (10-15 on lateral raises, rear-delt flyes and abs), no barbell squats or deadlifts, no overhead triceps extensions.
+  return `LIFTER: lifting for under 6 months when the program started. Since 14 Dec 2026 he trains at home, 4 days a week (Mon, Tue, Thu, Sat); before that 3 days at a gym. Home gym: Viking Smith machine (he logs plates only, not the bar), two plate-loaded cable columns that look 2:1 in his photos (he logs the plates on the carriage, one side for flies), lat bar, V-handle, short bar, rope, single handles, ankle strap, multi-grip pull-up bar, adjustable bench, dumbbells 5-25 kg in 5 kg steps, plates of 20, 10 and 5 kg${kitSmall().length ? ` plus ${kitSmall().join(' and ')} kg` : ''}. No free barbell, leg machines or dip bars. Dumbbells for biceps only. Goal: aesthetic physique, priority on shoulders, chest and biceps. His rules: 2 sets per exercise, 3 minutes of rest between every set, 6-8 reps (10-15 on lateral raises, face pulls and abs), no barbell squats or deadlifts (Smith squats are fine), no RDLs, no overhead triceps extensions.
 ${SCAN0 ? `BODY SCAN ${SCAN0.date} (fasted weigh-in + flex video): ${SCAN0.height} cm, ${SCAN0.weight} kg, about ${SCAN0.bf}% body fat, FFMI about ${scanCalc(SCAN0).ffmi.toFixed(1)}. Ahead: ${SCAN0.ahead.join(', ')}. Behind: ${SCAN0.behind.join(', ')}; arms furthest behind. Fat sits on the lower belly, love handles and lower back. He chose no calorie or diet targets, so keep advice on training.
 ` : ''}CURRENT: program week ${wk}, phase ${PHASES[ph].n}. ${PHASES[ph].rir}
 PROGRAM:
 ${program}
-PROGRESSION RULE: double progression. When every set reaches the top of the rep range, add the smallest weight step next session.
+PROGRESSION RULE: double progression on his kit. When every set reaches the top of the rep range, add the smallest step (Smith ${fmtKg(2 * kitStepPlate())} kg, cable ${fmtKg(kitStepPlate())} kg, next dumbbell); if that step would land under the bottom of the range, keep the weight and add reps first.
 LAST 28 DAYS OF TRAINING (kg x reps):
 ${lines.join('\n') || 'none logged yet'}
 BEST SETS: ${recs || 'none yet'}
 CHECK-INS:
 ${ci || 'none yet'}`;
 }
-const ORACLE_RULES = 'You are the Oracle, the coach inside Chisel, a strength-training game. Talk directly to the lifter in plain, friendly English. Focus on training: exercise choice, form, sets, reps, weights and progress. Be specific and practical. Keep it under 170 words unless they ask for detail. Use short paragraphs or "- " bullets, no headings, no tables. Never suggest steroids, SARMs or fat burners. If they mention pain, tell them to stop that exercise and see a physio or doctor, and suggest a swap that fits their equipment. Respect their equipment rules and 3-day schedule. If there is no training data yet, say so and give first-week advice.';
+const ORACLE_RULES = 'You are the Oracle, the coach inside Chisel, a strength-training game. Talk directly to the lifter in plain, friendly English. Focus on training: exercise choice, form, sets, reps, weights and progress. Be specific and practical. Keep it under 170 words unless they ask for detail. Use short paragraphs or "- " bullets, no headings, no tables. Never suggest steroids, SARMs or fat burners. If they mention pain, tell them to stop that exercise and see a physio or doctor, and suggest a swap that fits their equipment. Respect their home equipment and 4-day schedule. If there is no training data yet, say so and give first-week advice.';
 const ORACLE_Q = {
   debrief: 'Give me my weekly debrief: what is going well, the one thing to fix, and exact weight and rep targets for my next session of each mission’s first two lifts.',
   next: 'What exactly should I lift next session? Give weights and reps for each exercise of my next mission, using the progression rule.',
@@ -6138,6 +6387,12 @@ function renderVault(){
         <label class="field">Program start<span>week 1 begins that Monday</span><input id="s-start" data-p="startDate" type="date" value="${esc(p.startDate)}"></label>
       </div>
     </div>
+    <h2 class="group-h">Home gym</h2>
+    <div class="group">
+      <label class="check-row" for="s-k25"><span>I have 2.5 kg plates<small>Smith lifts can go up 5 kg, cables 2.5 kg</small></span><input type="checkbox" id="s-k25" data-kit="2.5"${kitSmall().includes(2.5) ? ' checked' : ''}></label>
+      <label class="check-row" for="s-k125"><span>I have 1.25 kg plates<small>Smith lifts can go up 2.5 kg, cables 1.25 kg</small></span><input type="checkbox" id="s-k125" data-kit="1.25"${kitSmall().includes(1.25) ? ' checked' : ''}></label>
+    </div>
+    <p class="sp-note" id="kit-note">${kitNote()}</p>
     <h2 class="group-h">While training</h2>
     <div class="group">
       <label class="check-row" for="s-sound"><span>Sound effects<small>Chisel strikes, records, level-ups, rest timer</small></span><input type="checkbox" id="s-sound" data-p="sound"${p.sound ? ' checked' : ''}></label>
@@ -6146,13 +6401,22 @@ function renderVault(){
     </div>
     <details class="acc"><summary>How XP works</summary><div class="acc-b">
       <ul class="kv">
-        ${[['Working set, up to the planned sets', '+10'], ['Mission complete, 80% of sets', '+100'], ['Flawless, every planned set', '+50'], ['Personal record, up to 4 a mission', '+30'], ['Full week: A, B and C', '+150'], ['Weekly check-in', '+50'], ['Streak bonus on mission XP, per full week in a row', '+10%'], ['Badges: bronze, silver, gold', '+100 to +500'], ['A 4th session in a week, or a 2nd in a day', '0']].map(r => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}
+        ${[['Working set, up to the planned sets', '+10'], ['Mission complete, 80% of sets', '+100'], ['Flawless, every planned set', '+50'], ['Personal record, up to 4 a mission', '+30'], ['Full week: every mission', '+150'], ['Weekly check-in', '+50'], ['Streak bonus on mission XP, per full week in a row', '+10%'], ['Badges: bronze, silver, gold', '+100 to +500'], ['A 5th session in a week, or a 2nd in a day', '0']].map(r => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}
       </ul>
       <p class="sp-note mt10">Level ${G.level + 1} needs ${fmt(xpForLevel(G.level + 1))} XP. Level 30, Olympian, takes about a year of steady training. The streak bonus tops out at +50%.</p>
     </div></details>
     <h2 class="group-h">Start over</h2>
     ${state.resetArm ? `<div class="notice warn"><b>This deletes every mission and check-in.</b> Export a save first if you might want it back.</div><div class="btn-row"><button class="btn btn-danger" data-act="reset-go">Delete everything</button><button class="btn" data-act="reset-cancel">Cancel</button></div>` : `<div class="group"><button data-act="reset-arm"><span class="danger">Reset all progress<small>Back to level 1, with an empty log</small></span></button></div>`}
     <p class="sp-note" style="text-align:center;margin-top:6px">Chisel · plan ${PLAN_V} · made for ${esc(p.name || 'you')}</p>`;
+}
+function kitNote(){ const sp = kitStepPlate(); return `Plates of 20, 10 and 5 kg${kitSmall().length ? ` plus ${kitSmall().map(fmtKg).join(' and ')} kg` : ''}, dumbbells 5–25 kg. The Smith bar goes up ${fmtKg(2 * sp)} kg at a time and a cable ${fmtKg(sp)} kg. When a step is too big, Chisel has you add reps first.`; }
+function onKitInput(el){
+  const p = P(); const v = +el.dataset.kit; const k = new Set(Array.isArray(p.kit) ? p.kit : []);
+  if (el.checked) k.add(v); else k.delete(v);
+  p.kit = SMALL_PLATES.filter(x => k.has(x)); touch('profile');
+  const prev = G; G = compute(); afterChange(prev);
+  const n = $('#kit-note'); if (n) n.textContent = kitNote();
+  toast(el.checked ? `${fmtKg(v)} kg plates added` : `${fmtKg(v)} kg plates removed`);
 }
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const STANDALONE = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
@@ -6199,14 +6463,14 @@ function planDocHTML(){
   const p = P(); const t = todayStr();
   const e = s => esc(s);
   const missions = MISSIONS.map(mm => `<h2>${mm.day} · Mission ${mm.id}: ${e(mm.name)}</h2><p class="sub">${e(mm.focus.map(x => x[0]).join(' · '))} · about ${sessionMins(mm.slots.reduce((a, s) => a + s.sets, 0))} min</p>
-    <table><thead><tr><th>#</th><th>Exercise</th><th>Sets × reps</th><th>Rest</th></tr></thead><tbody>${mm.slots.map(sl => { const ex = EX[currentEx(sl.id, null)]; return `<tr><td>${sl.id}</td><td><b>${e(ex.n)}</b><br><span>${e(ex.cue)}</span>${sl.pair ? `<br><span>Pair with ${sl.pair}.</span>` : ''}<br><span>Swaps: ${e(sl.alts.map(a => EX[a].n).join(', '))}</span></td><td>${sl.sets} × ${sl.lo}–${sl.hi}</td><td>${restLabel(sl.rest)}</td></tr>`; }).join('')}</tbody></table>`).join('');
+    <table><thead><tr><th>#</th><th>Exercise</th><th>Sets × reps</th><th>Rest</th></tr></thead><tbody>${mm.slots.map(sl => { const ex = EX[currentEx(sl.id, null)]; return `<tr><td>${sl.id}</td><td><b>${e(ex.n)}</b><br><span>${e(ex.cue)}</span>${sl.pair ? `<br><span>Pair with ${sl.pair}.</span>` : ''}${sl.alts.length ? `<br><span>Swaps: ${e(sl.alts.map(a => EX[a].n).join(', '))}</span>` : ''}</td><td>${sl.sets} × ${sl.lo}–${sl.hi}</td><td>${restLabel(sl.rest)}</td></tr>`; }).join('')}</tbody></table>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chisel Program${p.name ? ' · ' + e(p.name) : ''}</title>
 <style>body{font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0D0D0D;background:#FFFFFF;max-width:760px;margin:0 auto;padding:32px 20px 64px}h1{font:900 44px/1 "Arial Narrow","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;margin:0 0 8px;color:#0D0D0D;text-transform:uppercase}h2{font:800 22px/1.2 "Arial Narrow","Helvetica Neue",Arial,sans-serif;margin:34px 0 6px;padding-bottom:6px;border-bottom:3px solid #E2231A;color:#0D0D0D;text-transform:uppercase;letter-spacing:.01em}.sub{color:#5C5C58;margin:0 0 10px}table{width:100%;border-collapse:collapse;margin:8px 0 4px}th,td{text-align:left;vertical-align:top;padding:9px 6px;border-bottom:1px solid #E4E4E0}th{font-size:12px;font-weight:700;color:#5C5C58}td span{color:#4A4A47;font-size:13.5px}ul{padding-left:20px}li{margin:5px 0}.box{background:#F1F1EE;border-left:4px solid #E2231A;border-radius:6px;padding:13px 15px;margin:12px 0}@media print{body{padding:0}}</style></head><body>
-<h1>Chisel</h1><p class="sub">3-day aesthetic program${p.name ? ' for ' + e(p.name) : ''} · made ${prettyDate(t)} · Season ${seasonOf(weekNum(t))}, week ${weekNum(t)}</p>
-<div class="box"><b>Schedule:</b> Monday Mission A · Thursday Mission B · Saturday Mission C. Rest on the other days. Missed a day? Do the next mission on your next free day and keep the order.</div>
+<h1>Chisel</h1><p class="sub">4-day home program${p.name ? ' for ' + e(p.name) : ''} · made ${prettyDate(t)} · Season ${seasonOf(weekNum(t))}, week ${weekNum(t)}</p>
+<div class="box"><b>Schedule:</b> ${Object.entries(SCHEDULE).map(([d, m]) => `${DAY_NAMES[d - 1]} Mission ${m}`).join(' · ')}. Rest on the other days. Missed a day? Do the next mission on your next free day and keep the order.</div>
 ${missions}
 <h2>Phases</h2><ul><li><b>Weeks 1–2 · Calibration:</b> ${e(PHASES.cal.rir)}</li><li><b>Weeks 3–8 · Build:</b> ${e(PHASES.build.rir)}</li><li><b>Week 9 · Recovery:</b> ${e(PHASES.rec.rir)}</li><li><b>Weeks 10–12 · Overdrive:</b> ${e(PHASES.od.rir)}</li><li>After week 12 the cycle repeats: 6 Build, 1 Recovery, 3 Overdrive.</li></ul>
-<h2>Rules</h2><ul><li><b>Effort:</b> 2 sets per exercise. First set 1 rep short of failure; last set to failure, or 1 short on barbell presses and the hack squat.</li><li><b>Progression:</b> same weight until every set hits the top of the rep range, then add the smallest step (2.5 kg; 5 kg on hack squats and the leg press).</li><li><b>Form:</b> about 2 seconds down, full range, no bouncing.</li><li><b>Warm-up:</b> 5 minutes easy cardio, 2–3 lighter sets of your first lift, then one feeler set before the first exercise for each new muscle.</li><li><b>Pain:</b> sharp or joint pain means stop and swap the exercise.</li></ul>
+<h2>Rules</h2><ul><li><b>Effort:</b> 2 sets per exercise. First set 1 rep short of failure; last set to failure, or 1 short on Smith presses and squats (set the safety stops).</li><li><b>Progression:</b> same weight until every set hits the top of the rep range, then the smallest step your plates allow (${fmtKg(2 * kitStepPlate())} kg on the Smith bar, ${fmtKg(kitStepPlate())} kg on a cable). If that step is too big, add reps first.</li><li><b>Cables:</b> log the plates on the carriage; on flies, one side.</li><li><b>Form:</b> about 2 seconds down, full range, no bouncing.</li><li><b>Warm-up:</b> 5 minutes easy cardio, 2–3 lighter sets of your first lift, then one feeler set before the first exercise for each new muscle.</li><li><b>Pain:</b> sharp or joint pain means stop and swap the exercise.</li></ul>
 <h2>Weekly check-in</h2><p>Same time each week, ideally first thing in the morning. Weight, waist at the navel, shoulders at the widest point. Track shoulders ÷ waist toward the classical 1.618.</p>
 </body></html>`;
 }
@@ -6338,6 +6602,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.matches('select[data-swap]')) applySwap(el.dataset.swap, el.value);
   else if (el.matches('input[type="checkbox"][data-p], input[type="date"][data-p]')) onProfileInput(el);
+  else if (el.matches('input[type="checkbox"][data-kit]')) onKitInput(el);
   else if (el.id === 'importFile' && el.files && el.files[0]){ onImportFile(el.files[0]); el.value = ''; }
   else if (el.matches('.in-w, .in-r')){ const prev = G; G = compute(); afterChange(prev); }
 });
