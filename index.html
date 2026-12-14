@@ -1260,7 +1260,11 @@ const EX = {
   h_cable_curl:    { n: 'Cable curl', m: 'biceps', k: 'cb', inc: 5, cue: 'Short bar on the low pulley. Step back slightly, elbows still, curl to your shoulders, lower over 2 seconds.', q: 'cable bicep curl straight bar' },
   h_rope_hammer:   { n: 'Cable rope hammer curl', m: 'biceps', k: 'cb', inc: 5, cue: 'Rope on the low pulley, thumbs up, elbows still at your sides. Builds the arm and forearm thickness you see from the front.', q: 'cable rope hammer curl form' },
   h_bayes_curl:    { n: 'Bayesian cable curl', m: 'biceps', k: 'cb', inc: 5, cue: 'Single handle on the low pulley. Face away and step forward until your arm is pulled behind you. Keep the elbow back, curl to your shoulder, then lower into the full stretch. Both arms make one set.', q: 'bayesian cable curl form' },
-  h_crunch:        { n: 'Kneeling cable crunch', m: 'core', k: 'cb', inc: 5, cue: 'Rope on the high pulley, kneeling, rope beside your head. Curl your ribs toward your hips while your hips stay still.', q: 'kneeling cable crunch form' }
+  h_crunch:        { n: 'Kneeling cable crunch', m: 'core', k: 'cb', inc: 5, cue: 'Rope on the high pulley, kneeling, rope beside your head. Curl your ribs toward your hips while your hips stay still.', q: 'kneeling cable crunch form' },
+  h_row_1arm:      { n: 'One-arm cable row', m: 'back', k: 'cb', inc: 5, cue: 'Single handle, pulley at about knee height. Split stance, free hand on your front knee. Let the cable pull your arm forward until your shoulder stretches, then drive your elbow back to your hip. Both arms make one set.', q: 'single arm cable row lats' },
+  h_seated_curl:   { n: 'Seated cable leg curl', m: 'legs', k: 'cb', inc: 5, cue: 'Sit at the end of the bench facing the column, pulley at about knee height, ankle strap on. Start with your leg straight out toward the pulley, then curl your heel down and back under the bench. Sitting keeps the hamstrings stretched. Both legs make one set.', q: 'seated cable hamstring curl ankle strap' },
+  h_rev_fly:       { n: 'Reverse cable fly', m: 'delts', k: 'cb', inc: 5, cue: 'Both pulleys at shoulder height, a single handle on each. Hold the left one in your right hand and the right one in your left. Arms in front, sweep them out and back to a T, lower slowly. Log the plates on one side.', q: 'reverse cable fly rear delts' },
+  h_lying_ext:     { n: 'Lying cable triceps extension', m: 'triceps', k: 'cb', inc: 5, cue: 'Bench lengthwise in front of a column, short bar on the low pulley. Lie with your head toward the column, upper arms pointing up and slightly back. Bend only at the elbows to lower the bar behind your head, then straighten.', q: 'lying cable triceps extension' }
 };
 // The home kit sets the weight steps: the Smith bar takes a plate on each side, a cable carriage takes one plate, and
 // dumbbells come in 5 kg steps. Ticking 2.5 or 1.25 kg plates in Settings makes the plate steps smaller.
@@ -1624,7 +1628,7 @@ const V11_MISSIONS = [
 // 5 exercises, about 40 minutes; the rest move up a number (V12_MOVE). You bench Monday and Thursday; the upper chest
 // gets Thursday's low-to-high fly. Tuesday, Thursday and Saturday don't change.
 const V12_MOVE = { A2: 'A1', A3: 'A2', A4: 'A3', A5: 'A4', A6: 'A5' };
-const MISSIONS = V11_MISSIONS.map(m => m.id !== 'A' ? m : { ...m, mins: 40,
+const V12_MISSIONS = V11_MISSIONS.map(m => m.id !== 'A' ? m : { ...m, mins: 40,
   focus: [['Chest', 1], ['Side delts', 1], ['Triceps', 0], ['Biceps', 0]],
   slots: [
     { id: 'A1', ex: 'h_smith_bench', alts: ['h_incline_smith'], sets: 2, lo: 6, hi: 8, rest: 180 },
@@ -1633,9 +1637,31 @@ const MISSIONS = V11_MISSIONS.map(m => m.id !== 'A' ? m : { ...m, mins: 40,
     { id: 'A4', ex: 'h_rope_pushdown', alts: ['h_bar_pushdown', 'h_smith_cgbp'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'A5', tech: 'drop' },
     { id: 'A5', ex: 'h_cable_curl', alts: ['h_rope_hammer', 'hammer_curl'], sets: 2, lo: 6, hi: 8, rest: 180, pair: 'A4', tech: 'myo' }
   ] });
+// the plan from 14 Dec 2026, afternoon (plan 13): every exercise checked against his goals and his machine.
+// - Monday's fly goes low to high (A3): with no incline press in the week, the upper chest still gets 4 sets.
+// - Tuesday's seated row becomes a one-arm cable row (B2): no foot brace to rig, half the plates per pull on a 2:1
+//   column, and a longer stretch for the lats.
+// - Thursday's bar pushdown becomes a lying cable triceps extension (C6): it loads the long head in a stretch, which
+//   pushdowns barely do, without going overhead (he dropped that). The incline Smith press is Thursday's bench swap.
+// - Saturday's leg curl is seated (D2): a bent hip keeps the hamstrings long, and seated curls grew them more than lying
+//   ones (Maeo 2021). Saturday's face pull becomes a reverse cable fly (D6) that isolates the rear delts; Tuesday keeps
+//   the face pull for the upper back. The fly needs both columns at shoulder height, so it's no longer paired.
+const V13_CHANGE = {
+  A3: { ex: 'h_fly_up', alts: ['h_fly'] },
+  B2: { ex: 'h_row_1arm', alts: ['h_row'] },
+  C1: { alts: ['h_incline_smith'] },
+  C2: { alts: ['h_fly', 'h_incline_smith'] },
+  C6: { ex: 'h_lying_ext', alts: ['h_bar_pushdown', 'h_rope_pushdown'] },
+  D2: { ex: 'h_seated_curl', alts: ['h_leg_curl'] },
+  D5: { pair: null },
+  D6: { ex: 'h_rev_fly', alts: ['h_face_pull'], pair: null }
+};
+const MISSIONS = V12_MISSIONS.map(m => ({ ...m,
+  focus: m.id === 'A' ? [['Chest', 1], ['Upper chest', 1], ['Side delts', 1], ['Triceps', 0], ['Biceps', 0]] : m.focus,
+  slots: m.slots.map(sl => { const ch = V13_CHANGE[sl.id]; if (!ch) return sl; const n = { ...sl, ...ch }; delete n.mission; if (n.pair === null) delete n.pair; return n; }) }));
 // every plan Chisel has used. A session carries pv (its plan version); sessions without one are plan 1.
-const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: V9_MISSIONS, 10: V10_MISSIONS, 11: V11_MISSIONS, 12: MISSIONS };
-const PLAN_V = 12, HOME_PLAN = 11;
+const PLANS = { 1: LEGACY_MISSIONS, 2: V2_MISSIONS, 3: V3_MISSIONS, 4: V4_MISSIONS, 5: V5_MISSIONS, 6: V6_MISSIONS, 7: V7_MISSIONS, 8: V8_MISSIONS, 9: V9_MISSIONS, 10: V10_MISSIONS, 11: V11_MISSIONS, 12: V12_MISSIONS, 13: MISSIONS };
+const PLAN_V = 13, HOME_PLAN = 11;
 const PLAN_M = {}, PLAN_S = {};
 for (const [v, list] of Object.entries(PLANS)){ PLAN_M[v] = {}; PLAN_S[v] = {}; list.forEach(m => { PLAN_M[v][m.id] = m; m.slots.forEach(s => { s.mission = m.id; PLAN_S[v][s.id] = s; }); }); }
 const MISSION_BY_ID = PLAN_M[PLAN_V], SLOT_BY_ID = PLAN_S[PLAN_V];
@@ -1770,7 +1796,7 @@ const TIPS = [
   'Sharp or joint pain means stop. Muscle burn is fine.',
   'Missed a day? Do the next mission on your next free day and keep the order.',
   'Triceps are about two-thirds of your upper arm. Big arms need both sides.',
-  'Upper chest fills out a T-shirt. That’s what Thursday’s low-to-high fly is for.',
+  'Upper chest fills out a T-shirt. That’s why both flies go low to high.',
   'Lateral raises live at 10–15 reps. Light and strict beats heavy and swung: the side delt does the work only when nothing else helps.',
   'Check in at the same time each week, ideally first thing in the morning.',
   'Progress photos every 4 weeks: same light, phone at chest height about 2 m away, front, side and back. The mirror lies day to day.',
@@ -1816,6 +1842,7 @@ function P(){
 // Plan 10: 6 exercises a day; the kept ones are renumbered by V10_MOVE.
 // Plan 11: the home gym, 4 days a week. Every saved swap pointed at a gym machine, so they all go.
 // Plan 12: Monday keeps one press (the flat Smith bench); A2–A6 move to A1–A5 with their swaps (V12_MOVE).
+// Plan 13: four exercises changed in place (V13_CHANGE); swaps that no longer fit their slot go.
 function migratePlan(){
   const p = P(); const from = p.plan >= 2 ? p.plan : 1; if (from >= PLAN_V) return false;
   // a brand-new profile has nothing to move, and must not be marked as changed or it would overwrite the cloud copy
@@ -1920,12 +1947,21 @@ function migratePlan(){
   if (from < 12){
     const old = sw; sw = {};
     for (const [k, v] of Object.entries(old)){ if (k.charAt(0) !== 'A') sw[k] = v; else if (V12_MOVE[k]) sw[V12_MOVE[k]] = v; }
-    for (const m of MISSIONS) for (const sl of m.slots){ const v = sw[sl.id]; if (v && (v === sl.ex || !sl.alts.includes(v))) delete sw[sl.id]; }
+    for (const m of V12_MISSIONS) for (const sl of m.slots){ const v = sw[sl.id]; if (v && (v === sl.ex || !sl.alts.includes(v))) delete sw[sl.id]; }
     const t = todayStr(); const md = docs[monthId(t)];
     for (const x of Object.values((md && md.sessions) || {})){
       if (x.date !== t || planOf(x) !== 11) continue;
       if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
       x.sets = {}; delete x.ord; x.pv = 12; touch(monthId(t));
+    }
+  }
+  if (from < 13){
+    for (const m of MISSIONS) for (const sl of m.slots){ const v = sw[sl.id]; if (v && (v === sl.ex || !sl.alts.includes(v))) delete sw[sl.id]; }
+    const t = todayStr(); const md = docs[monthId(t)];
+    for (const x of Object.values((md && md.sessions) || {})){
+      if (x.date !== t || planOf(x) !== 12) continue;
+      if (Object.values(x.sets || {}).some(r => doneSets(r).length)) continue;
+      x.sets = {}; delete x.ord; x.pv = 13; touch(monthId(t));
     }
   }
   p.swaps = sw; p.plan = PLAN_V;
@@ -2168,7 +2204,7 @@ const FC_TAU = 26;
 const FC_RIR = { cal: 2.5, build: 1, od: 1, rec: 3 };
 const FC_WORK_RIR = 1;
 const FC_LOWER = new Set(['squat', 'hack_squat', 'rdl', 'smith_rdl', 'leg_press', 'smith_squat']);
-const FC_COMPOUND = new Set(['h_smith_bench', 'h_incline_smith', 'h_smith_cgbp', 'h_pulldown', 'h_close_pulldown', 'h_row', 'bench', 'smith_bench', 'chest_press', 'incline_machine', 'incline_bb', 'incline_smith', 'lat_pulldown', 'pullup', 'close_pulldown', 'machine_row', 'bb_row', 'cable_row', 'shoulder_press', 'smith_ohp', 'dips', 'machine_dip', 'smith_cgbp', ...FC_LOWER]);
+const FC_COMPOUND = new Set(['h_smith_bench', 'h_incline_smith', 'h_smith_cgbp', 'h_pulldown', 'h_close_pulldown', 'h_row', 'h_row_1arm', 'bench', 'smith_bench', 'chest_press', 'incline_machine', 'incline_bb', 'incline_smith', 'lat_pulldown', 'pullup', 'close_pulldown', 'machine_row', 'bb_row', 'cable_row', 'shoulder_press', 'smith_ohp', 'dips', 'machine_dip', 'smith_cgbp', ...FC_LOWER]);
 const FC_PLATES = new Set(['bench', 'incline_bb', 'squat', 'rdl', 'bb_row']);
 function fcBaseRate(exId){ return FC_LOWER.has(exId) ? .025 : FC_COMPOUND.has(exId) ? .018 : .013; }
 const e1rm = (load, reps, rir) => load * (1 + (reps + rir) / 30);
@@ -2352,6 +2388,7 @@ const VIZ = {
   h_rope_pushdown: { p: 'pushdown', v: 'rope' }, h_bar_pushdown: { p: 'pushdown', v: 'bar' },
   h_pulldown: { p: 'pulldown' }, h_close_pulldown: { p: 'pulldown', v: 'close' }, h_row: { p: 'row', v: 'cable' }, h_face_pull: { p: 'facepull' },
   h_cable_curl: { p: 'curl', v: 'cable' }, h_rope_hammer: { p: 'curl', v: 'rope' }, h_bayes_curl: { p: 'curl', v: 'bayes' }, h_crunch: { p: 'crunch' },
+  h_row_1arm: { p: 'row', v: 'one' }, h_seated_curl: { p: 'legcurl', v: 'seat' }, h_rev_fly: { p: 'revfly', v: 'cable' }, h_lying_ext: { p: 'skull', v: 'cable' },
   __statue: { p: 'statue' }
 };
 // muscle regions on the statue, as they are named to the lifter
@@ -2401,7 +2438,8 @@ const WORKS = {
   h_rope_pushdown: W(['triceps']), h_bar_pushdown: W(['triceps']),
   h_pulldown: W(['lats'], ['upperBack', 'biceps', 'rearDelts']), h_close_pulldown: W(['lats'], ['upperBack', 'biceps']), h_row: W(['upperBack', 'lats'], ['rearDelts', 'biceps']),
   h_face_pull: W(['rearDelts'], ['upperBack', 'traps']), h_cable_curl: W(['biceps'], ['forearms']), h_rope_hammer: W(['biceps', 'forearms']), h_bayes_curl: W(['biceps'], ['forearms']),
-  h_crunch: W(['abs'], ['obliques'])
+  h_crunch: W(['abs'], ['obliques']),
+  h_row_1arm: W(['lats', 'upperBack'], ['rearDelts', 'biceps']), h_seated_curl: W(['hamstrings'], ['calves']), h_rev_fly: W(['rearDelts'], ['upperBack']), h_lying_ext: W(['triceps'])
 };
 const worksOf = ex => WORKS[ex] || W([]);
 // game muscle groups → statue regions (Progress muscle map)
@@ -3121,6 +3159,16 @@ const Viz = (() => {
         pose(p){ const y = mix(1.25, 1.62, p), z = mix(0, -.1, p), k = .05 + .15 * p; return { P: V(0, y, z), U: NV(0, 1, -k), F: NV(0, k, 1), hands, ePole: sym(.95, y + .35, z - .05), feet: sym(.07, y - .8, z - .12), kPole: sym(.1, y - .3, z + .7), fDir: [NV(0, -.6, .8), NV(0, -.6, .8)] }; } };
     },
     row(o){
+      if (o.v === 'one'){
+        // one-arm cable row: split stance facing the column, a slight hinge, free hand on the front knee. The arm reaches
+        // forward to the low pulley for a full stretch, then the elbow drives back to the hip
+        const P = V(0, .9, 0), U = NV(0, 1, .45), F = NV(0, -.45, 1); const B = fr(P, U, F);
+        const S = B.at(.19, .45, 0), pul = V(.19, .5, 1.02), st = S.clone().addScaledVector(pul.clone().sub(S).normalize(), .56), en = B.at(.21, .07, .1);
+        return { cam: { az: 70, el: 12, d: 4.4, t: [0, .85, .4] }, thumbP: .7, tempo: ['Row', 'Reach'],
+          build(c){ const stk = c.stack(.19, 1.25, 2.1); const pm = c.pulley(pul); return { stk, cab: c.cable(pm), g: c.grip() }; },
+          pose(p){ return { P, U, F, hands: [mixV(st, en, p), V(-.17, .66, .36)], ePole: [B.at(.35, .3, -.7), B.at(-.6, .2, .2)], feet: [V(.15, .075, -.22), V(-.15, .075, .36)], kPole: sym(.16, .6, 1.2) }; },
+          update(p, b, d){ const i = b.H[0].x > b.H[1].x ? 0 : 1; const h = b.H[i]; d.cab.set(pul, h); d.g.set(h, V(0, 1, 0), .11); d.stk.set(cableLift(d, 0, pul.distanceTo(h))); } };
+      }
       if (o.v === 'barbell'){
         const P = V(0, .86, -.13), U = NV(0, .7, .714), F = NV(0, -.714, .7); const B = fr(P, U, F); const S = B.at(0, .45, 0);
         const st = sym(.24, S.y - .535, S.z + .01), en = [B.at(.24, .25, .12), B.at(-.24, .25, .12)];
@@ -3207,7 +3255,18 @@ const Viz = (() => {
         pose(p){ return { P, U, F, hands: [hand(0, p), hand(1, p)], grip: V(0, 1, 0), ePole: sym(.5, .85, -.4), feet: sym(.17, .075, .45), kPole: sym(.22, 1.0, .9), H: [hand(0, p), hand(1, p)] }; },
         update(p, b, d, s){ for (let i = 0; i < 2; i++){ const h = s.H[i], top = V(h.x, piv[i].y, h.z); d.g[i].set(h, V(0, 1, 0), .16); d.arm[i].set(piv[i], top); d.drop[i].set(top, h.clone().add(V(0, .08, 0))); } d.stk.set(p * .22); } };
     },
-    revfly(){
+    revfly(o){
+      if (o && o.v === 'cable'){
+        // reverse cable fly: standing between the columns, pulleys at shoulder height, each hand holding the cable from the
+        // other side. The hands start together in front of the chest and sweep out and back to a T
+        const P = V(0, .94, 0), U = NV(0, 1, .08), F = NV(0, -.08, 1); const B = fr(P, U, F); const S = [B.at(.19, .45, 0), B.at(-.19, .45, 0)];
+        const pul = [V(-1.02, 1.36, .42), V(1.02, 1.36, .42)];
+        const hand = (i, p) => { const s = i ? -1 : 1; const ph = mix(-10, 86, p) * D; return S[i].clone().add(V(s * Math.sin(ph) * .55, -.03, Math.cos(ph) * .55)); };
+        return { cam: { az: 160, el: 16, d: 5.0, t: [0, 1.15, .05] }, thumbP: .7, tempo: ['Open', 'Return'],
+          build(c){ const stk = [c.stack(-1.15, .42, 2.1, Math.PI / 2), c.stack(1.15, .42, 2.1, Math.PI / 2)]; const pm = pul.map(q => c.pulley(q)); return { stk, cab: [c.cable(pm[0]), c.cable(pm[1])], g: [c.grip(), c.grip()] }; },
+          pose(p){ return { P, U, F, hands: [hand(0, p), hand(1, p)], grip: V(0, 1, 0), ePole: sym(.4, 1.75, .15), feet: sym(.13, .075, 0), kPole: sym(.16, .55, 1.2) }; },
+          update(p, b, d){ for (let i = 0; i < 2; i++){ const h = b.H[i]; d.cab[i].set(pul[i], h); d.g[i].set(h, V(0, 1, 0), .11); d.stk[i].set(cableLift(d, i, pul[i].distanceTo(h))); } } };
+      }
       const P = V(0, .55, 0), U = NV(0, 1, .05), F = NV(0, -.05, 1), S = [V(.19, 1.0, .02), V(-.19, 1.0, .02)]; const piv = sym(.19, 1.72, .02);
       const hand = (i, p) => { const ph = mix(-4, 92, p) * D, s = i ? -1 : 1; return S[i].clone().add(V(s * Math.sin(ph) * .52, 0, Math.cos(ph) * .52)); };
       return { cam: { az: 155, el: 22, d: 4.1, t: [0, .95, .1] }, thumbP: .7, tempo: ['Open', 'Return'],
@@ -3240,9 +3299,18 @@ const Viz = (() => {
         pose(p){ const a = (db ? mix(215, 80, p) : mix(160, 38, p)) * D; const dir = V(0, Math.sin(a), Math.cos(a)); const H = [Eb[0].clone().addScaledVector(dir, .275).setX(.07), Eb[1].clone().addScaledVector(dir, .275).setX(-.07)]; return { P, U, F, hands: H, ePole: [pole(S[0], Eb[0], H[0]), pole(S[1], Eb[1], H[1])], feet: db ? sym(.17, .075, .45) : [V(.13, .075, .26), V(-.13, .075, -.22)], kPole: db ? sym(.22, 1.0, .9) : sym(.16, .55, 1.2) }; },
         update(p, b, d){ if (db){ const ax = mid(b.H[0], b.H[1]).sub(mid(Eb[0], Eb[1])).normalize(); d.db.set(mid(b.H[0], b.H[1]).addScaledVector(ax, .06), ax); return; } const knot = mid(b.H[0], b.H[1]).add(V(0, .02, -.1)); d.r.set(b.H[0], b.H[1], knot); d.cab.set(pul, knot); d.stk.set(cableLift(d, 0, pul.distanceTo(knot))); } };
     },
-    skull(){
+    skull(o){
       const P = V(0, .56, .15), U = V(0, 0, -1), F = V(0, 1, 0); const B = fr(P, U, F); const S = [B.at(.19, .45, 0), B.at(-.19, .45, 0)];
       const ua = NV(0, .93, -.37); const Eb = [S[0].clone().addScaledVector(ua, .29).setX(.17), S[1].clone().addScaledVector(ua, .29).setX(-.17)];
+      if (o && o.v === 'cable'){
+        // lying cable triceps extension: head toward the column, short bar on the low pulley behind the head. The upper arms
+        // point up and slightly back, so the long head works in a stretch; only the elbows move
+        const pul = V(0, .32, -1.0);
+        return { cam: { az: 62, el: 18, d: 3.9, t: [0, .78, -.3] }, tempo: ['Extend', 'Lower'],
+          build(c){ c.box([0, .41, .03], [.3, .08, 1.18], M.pad); c.box([0, .19, -.45], [.26, .38, .06]); c.box([0, .19, .5], [.26, .38, .06]); const stk = c.stack(0, -1.25, 2.1); const pm = c.pulley(pul); return { bar: c.bar('short'), cab: c.cable(pm), stk }; },
+          pose(p){ const a = mix(112, 12, p) * D; const dir = V(0, Math.cos(a), -Math.sin(a)); const H = [Eb[0].clone().addScaledVector(dir, .275).setX(.13), Eb[1].clone().addScaledVector(dir, .275).setX(-.13)]; return { P, U, F, hands: H, ePole: [pole(S[0], Eb[0], H[0]), pole(S[1], Eb[1], H[1])], feet: [V(.27, .075, .67), V(-.27, .075, .67)], kPole: [V(.32, 1.3, .85), V(-.32, 1.3, .85)], fDir: [NV(.15, 0, 1), NV(-.15, 0, 1)] }; },
+          update(p, b, d){ d.bar.set(b.H[0], b.H[1]); const m0 = mid(b.H[0], b.H[1]); d.cab.set(pul, m0); d.stk.set(cableLift(d, 0, pul.distanceTo(m0))); } };
+      }
       return { cam: { az: 62, el: 18, d: 3.6, t: [0, .78, -.15] }, tempo: ['Extend', 'Lower'],
         build(c){ c.box([0, .41, .03], [.3, .08, 1.18], M.pad); c.box([0, .19, -.45], [.26, .38, .06]); c.box([0, .19, .5], [.26, .38, .06]); return { bar: c.bar('ez') }; },
         pose(p){ const a = mix(108, 12, p) * D; const dir = V(0, Math.cos(a), -Math.sin(a)); const H = [Eb[0].clone().addScaledVector(dir, .275).setX(.14), Eb[1].clone().addScaledVector(dir, .275).setX(-.14)]; return { P, U, F, hands: H, ePole: [pole(S[0], Eb[0], H[0]), pole(S[1], Eb[1], H[1])], feet: [V(.27, .075, .67), V(-.27, .075, .67)], kPole: [V(.32, 1.3, .85), V(-.32, 1.3, .85)], fDir: [NV(.15, 0, 1), NV(-.15, 0, 1)] }; },
@@ -3360,6 +3428,17 @@ const Viz = (() => {
         update(p, b, d, s){ const m0 = mid(b.An[0], b.An[1]); const fd = s.fDir[0]; const cen = (calf ? m0.clone().addScaledVector(fd, .15).addScaledVector(up, .24) : m0.clone().addScaledVector(up, .07)).addScaledVector(dd, .095); d.plate.set(cen, V(1, 0, 0), up, dd); } };
     },
     legcurl(o){
+      if (o && o.v === 'seat'){
+        // seated cable leg curl: at the end of the bench facing the column, ankle strap to a pulley at knee height. The leg
+        // starts straight out toward the pulley with the hip bent, so the hamstrings are long, and curls down under the bench
+        const P = V(0, .612, -.05), U = NV(0, 1, .08), F = NV(0, -.08, 1), K = V(.095, .582, .394), pul = V(.095, .48, 1.2);
+        const shin = a => V(0, -Math.sin(a), Math.cos(a)), front = a => V(0, Math.cos(a), Math.sin(a));
+        return { cam: { az: 76, el: 12, d: 4.3, t: [0, .6, .35] }, thumbP: .7, tempo: ['Curl', 'Return'],
+          build(c){ c.box([0, .465, -.35], [.3, .08, 1.2], M.pad); for (const z of [-.05, -.8]) for (const x of [.12, -.12]) c.box([x, .21, z], [.04, .42, .05]); const stk = c.stack(0, 1.45, 2.1); const pm = c.pulley(pul); return { stk, cab: c.cable(pm), cuff: c.dynRod(.05, M.pad) }; },
+          pose(p){ const a = mix(4, 108, p) * D, fd = front(a).multiplyScalar(Math.cos(12 * D)).addScaledVector(shin(a), Math.sin(12 * D)).normalize();
+            return { P, U, F, hands: [V(.2, .49, -.12), V(-.2, .49, -.12)], grip: V(0, 0, 1), ePole: sym(.5, .7, -.4), feet: [K.clone().addScaledVector(shin(a), .43), V(-.14, .075, .42)], kPole: [V(.12, 1.25, .5), V(-.14, 1.2, .6)], fDir: [fd, V(0, 0, 1)], fUp: [shin(a).negate(), V(0, 1, 0)] }; },
+          update(p, b, d){ const i = b.An[0].x > b.An[1].x ? 0 : 1; const an = b.An[i]; d.cuff.set(an.clone().add(V(.055, .01, 0)), an.clone().add(V(-.055, .01, 0))); d.cab.set(pul, an); d.stk.set(cableLift(d, 0, pul.distanceTo(an))); } };
+      }
       if (o && o.v === 'cable'){
         // standing cable leg curl: facing the column, hands on the frame, ankle strap to the low pulley in front. The knee
         // stays pointing at the floor and the heel curls back toward the glute
@@ -5415,7 +5494,8 @@ const CABLE_K = 2;
 for (const [h, g, k] of [['h_lateral', 'cable_lateral', 1], ['h_fly', 'cable_fly', 1], ['h_fly_up', 'cable_fly', 1], ['h_rope_pushdown', 'rope_pushdown', 1],
   ['h_bar_pushdown', 'bar_pushdown', 1], ['h_pulldown', 'lat_pulldown', 1], ['h_close_pulldown', 'close_pulldown', 1], ['h_row', 'cable_row', 1],
   ['h_face_pull', 'face_pull', 1], ['h_cable_curl', 'cable_curl', 1], ['h_rope_hammer', 'rope_hammer', 1], ['h_bayes_curl', 'cable_curl', .5],
-  ['h_crunch', 'cable_crunch', 1], ['h_leg_curl', 'leg_curl', .5], ['h_leg_ext', 'leg_ext', .5]]) SS_STD[h] = SS_STD[g].map(v => Math.round(v * k * CABLE_K));
+  ['h_crunch', 'cable_crunch', 1], ['h_leg_curl', 'leg_curl', .5], ['h_leg_ext', 'leg_ext', .5], ['h_row_1arm', 'cable_row', .5],
+  ['h_seated_curl', 'seated_leg_curl', .5], ['h_rev_fly', 'reverse_pec', .5], ['h_lying_ext', 'skullcrusher', 1]]) SS_STD[h] = SS_STD[g].map(v => Math.round(v * k * CABLE_K));
 SS_STD.smith_squat = [...SS_STD.squat]; SS_STD.h_smith_bench = [...SS_STD.smith_bench]; SS_STD.h_incline_smith = [...SS_STD.incline_smith]; SS_STD.h_smith_cgbp = [...SS_STD.smith_cgbp];
 const SS_LV = ['Beginner', 'Novice', 'Intermediate', 'Advanced', 'Elite'];
 const ssLevel = sc => sc >= 100 ? 4 : sc >= 80 ? 3 : sc >= 60 ? 2 : sc >= 40 ? 1 : 0;
@@ -6095,13 +6175,13 @@ function renderPlan(){
     <details class="acc"><summary>Why this plan works for the look</summary><div class="acc-b prose"><ul>
       <li><b>Four days at home, 45 minutes or less.</b> 6 exercises a day (5 on Monday), 2 sets each, 3 minutes between sets. The 4th day puts back what the shorter sessions cut, without making any session longer.</li>
       <li><b>Side delts, every session.</b> Shoulder width is the top of the V and the biggest upgrade in a T-shirt. Your scan showed front delts ahead of side delts, so a cable lateral raise runs every day at 10–15 strict reps (8 sets a week). The Smith presses already work your front delts hard, so there’s no shoulder press.</li>
-      <li><b>Rear delts are back.</b> Face pulls on Tuesday and Saturday, 4 sets a week, round the shoulder out from the side and behind.</li>
-      <li><b>Chest, 8 sets, one press a day.</b> You bench on Monday and Thursday, with a cable fly after it. Your lower chest line is already there and the top is flat, so Thursday’s fly goes low to high for the upper chest.</li>
-      <li><b>Arms, 10 sets.</b> Curls on Monday, Tuesday and Thursday, pushdowns on Monday and Thursday. Each curl and pushdown pair runs on the two cable columns, so you just switch sides. Your dumbbells jump 5 kg at a time, a big step for a curl, so they’re swaps.</li>
+      <li><b>Rear delts are back.</b> A face pull on Tuesday and a reverse cable fly on Saturday, 4 sets a week. The fly isolates the rear delts; the face pull adds the upper back and keeps your shoulders healthy for all the benching.</li>
+      <li><b>Chest, 8 sets, one press a day.</b> You bench on Monday and Thursday. Your lower chest line is already there and the top is flat, so both flies go low to high: 4 sets a week for the upper chest.</li>
+      <li><b>Arms, 10 sets.</b> Curls on Monday, Tuesday and Thursday, triceps on Monday and Thursday. The Bayesian curl and the lying triceps extension load each muscle in a stretch, where it grows most. Each curl and triceps pair runs on the two cable columns, so you just switch sides. Your dumbbells jump 5 kg at a time, a big step for a curl, so they’re swaps.</li>
       <li><b>Lats, 3× a week, 8 sets.</b> Your 8 Nov video: the V comes from your delts alone, and under your arms you’re no wider than your hips. Lat width is the missing half of the V, and it makes your waist look smaller.</li>
       <li><b>Abs, Tuesday.</b> Cable crunches at 10–15 reps build thicker abs that show more clearly as you lean out.</li>
       <li><b>Two hard sets.</b> Each exercise gets 2 sets taken close to failure, so every set counts and none are done tired.</li>
-      <li><b>Legs, Saturday.</b> Smith squat, cable leg curl and cable leg extension, 6 sets: the same three jobs as the leg press, leg curl and leg extension at the gym. Keeps you in proportion.</li>
+      <li><b>Legs, Saturday.</b> Smith squat, seated cable leg curl and cable leg extension, 6 sets: the same three jobs as the leg press, leg curl and leg extension at the gym. The curl is seated because a bent hip keeps the hamstrings long, and seated curls grow them more than lying ones.</li>
       <li><b>Monday pushes, Tuesday pulls.</b> The two days in a row train different muscles, and Wednesday and Friday are rest before Thursday and Saturday. You grow on the days between.</li>
     </ul></div></details>
     <details class="acc"><summary>Your goal photo vs. the timeline</summary><div class="acc-b"><div class="prose">
